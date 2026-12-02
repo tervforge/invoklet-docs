@@ -22,13 +22,13 @@ The Invoklet plugin feed lists the connectors, themes and libraries published by
 project. It is public and needs no account or sign-in.
 
 1. Open **Preferences → Plugins** and select **Check the plugin feed**. The plugins of the feed
-   appear under **Available plugins**. Plugins included with Invoklet and plugins you already
-   installed are marked and can't be installed again.
+   appear under **Available plugins**. Installed plugins show their current version. Plugins
+   included with Invoklet are marked separately.
 2. Select **Install** next to a plugin.
 3. Invoklet chooses a version and shows a confirmation dialog with the plugin's name, version,
    publisher and source. A plugin runs with the same permissions as Invoklet: approve only plugins
    you trust. Select **Approve and install**.
-4. Install any plugins it depends on in the same way (see [Dependencies](#dependencies)).
+4. Review and approve each required package offered by the feed (see [Dependencies](#dependencies)).
 5. Select **Restart now**.
 
 Invoklet looks at the plugin's versions, newest first, and picks the newest one that works with
@@ -56,19 +56,38 @@ has more than 2048 files or 256 MB of content, or contains links.
 ## Dependencies
 
 A plugin can depend on other plugins. For example, the database connectors share the EF Core
-library plugin. Invoklet does not install dependencies for you: install them too,
-before or after the plugin, and then restart. A plugin whose dependency is missing, disabled or
-failed to load is not loaded, and its row on the Plugins page names the missing dependency.
+library plugin. When you install or update from the feed, Invoklet offers any missing
+dependencies and asks for approval for each package. When installing from a file, install and
+enable the required plugins first. A plugin whose dependency is missing, disabled or failed
+to load is not loaded, and its row on the Plugins page names the missing dependency.
 
 ## Update a plugin
 
-To move an installed plugin to another version, remove it, then install the new version from the
-feed or from a package file, and restart. You don't need to restart between the two steps.
+1. In **Preferences → Plugins**, select **Check the plugin feed**.
+2. Select **Update** next to the installed plugin when the feed lists a newer version. Invoklet
+   looks for a newer version that supports the running app and checks its dependencies.
+3. Review the current and proposed versions and select **Approve and update**. If the update
+   needs additional packages, approve them too.
+4. Select **Restart now** to start using the new version.
 
-A library can't be removed while other installed plugins depend on it. To update a library,
-remove the plugins that depend on it first, then install them again after the library.
+If there is no compatible newer version or you cancel approval, the installed version stays
+selected. A disabled plugin stays disabled after updating. Use **Enable** or **Disable** on
+the **Pending restart** row to set the new version's state before its first start. Earlier
+package files are kept on disk for running Invoklet sessions and deleted when you remove the plugin.
 
 Plugins included with Invoklet are updated with Invoklet itself.
+
+### Restore the previous version
+
+If an update fails to load, open **Preferences → Plugins** and select **Restore previous
+version** on its installed row. The confirmation shows the version to restore. Invoklet
+checks the retained package against its recorded approval, verifies compatibility and
+checks the application and contract requirements of its dependencies before selecting it.
+Restart Invoklet to load the restored version. Further updates keep the earlier restore
+option until a newer version has loaded successfully.
+
+Restoring switches the selected plugin version and keeps any separately installed dependencies.
+The action is available for updates that recorded the previous package's approval.
 
 ## Enable, disable or remove a plugin
 
@@ -97,8 +116,9 @@ palette until the theme is installed again.
 | Loaded | The plugin loaded at this start. **Content verified** means its files matched the approved hash. |
 | Rejected | The plugin could not load. Its row lists the reason without file paths or secrets; other plugins still load. |
 | Disabled | The plugin is installed but turned off. |
+| Unavailable | Invoklet could not find the selected package at startup. An earlier approved version can be restored when available. |
 | Content changed | The installed files no longer match the approved hash, so the plugin is not loaded. For a plugin installed through Preferences, remove it and install the package again to approve the new contents. For a plugin included with Invoklet, reinstall Invoklet. |
-| Pending restart | An install, removal, **Enable** or **Disable** takes effect at the next start. **Restart now** appears while such a change is waiting. |
+| Pending restart | Installation, an update, a restore, removal, **Enable** or **Disable** takes effect at the next start. **Restart now** appears while such a change is waiting. |
 
 **Restart now** closes Invoklet through its usual exit, which asks about unsaved tabs. If you
 cancel, Invoklet keeps running and nothing is restarted. Otherwise it starts again with the same

@@ -28,7 +28,8 @@ Servers are read when you press the reload button or **Test Connection**, which 
 </figure>
 
 Write a password or token as `${secret:name}` (or pick it from **Insert secret**): the value stays
-in the [Secret Store](secrets.md) and is filled in only when the connection is used.
+in the [Secret Store](secrets.md) and is filled in only when the connection is used. Invoklet asks for the script's permission
+before filling in a secret to read the connection schema during Run, Debug or a refresh from the script's **Dependencies** window.
 `${env:NAME}` takes an environment variable instead, and `$${` writes a literal `${`.
 **Test Connection** tries the selected connection with the resolved values. **Save** writes the
 settings to `connections.json` in Invoklet's data folder. A `${secret:name}` reference is saved as
@@ -125,6 +126,9 @@ request bodies and answers, and the models. YAML descriptions are not read.
 
 ## SQLite connections
 
+In **Connections**, choose **Create database…** beside **Database file** to create an empty SQLite
+database. Invoklet fills in the selected path. Use **Browse…** to open an existing database file.
+
 A SQLite connection names a database file, either a full path or one relative to the script's
 folder (so `data/shop.db` travels with the script). Invoklet reads its tables and views when the
 script is opened or run, and the connection becomes an
@@ -185,6 +189,14 @@ in Invoklet or in the script. When the server asks for a password and no line ma
 **SQL Server** signs in as your Windows account with `Integrated Security=true`; on macOS and Linux that needs a Kerberos ticket (`kinit`), and the
 error says so when it fails. `${env:NAME}` and `${secret:name}` work anywhere in the string.
 
+
+## PostgreSQL (SQL) connections
+
+Use **PostgreSQL (SQL)** for parameterized queries through Dapper. In the plugin's connection form,
+**Sign in with → pgpass file** keeps the password in the file. The suggested path is the standard
+per-user file, and you can enter a different path. **Test Connection** and scripts expand `~` to
+the current user's home directory. Older versions of the SQL plugin support the same password
+file through an absolute `Passfile=` in the connection string or Npgsql's default lookup.
 
 ## Sidebar navigation
 
