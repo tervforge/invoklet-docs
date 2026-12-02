@@ -10,6 +10,132 @@ description: What changed in each Invoklet release.
 Notable changes in each Invoklet release. Downloads are on the
 [releases page](https://github.com/tervforge/invoklet/releases).
 
+## [0.14.0] — 2026-12-02
+
+Manage plugin updates and rollbacks in Preferences. This release also reduces the memory used
+by large Results and keeps the run indicator responsive during build preparation.
+
+### Added
+
+- Create a new SQLite database file directly from the Connections window with a supporting SQLite plugin.
+- Update installed plugins from the feed in Preferences. Invoklet checks compatibility and
+  dependencies, asks for approval again, and applies the selected version and enabled state
+  on restart. Installed dependencies with a newer compatible version in the feed are updated
+  in the same approval.
+- Restore the previous approved plugin version from Preferences after an update. Subsequent
+  failed updates keep the earlier working approval available for restoration.
+
+### Fixed
+
+- Show the primary compiler-error fix, including missing imports, before refactorings in the
+  lightbulb menu. Keep the full diagnostic available as a tooltip.
+- Use the active interface theme for the background of plugin confirmation dialogs.
+- Check the running script version before granting Secret Store access, including when preparing a connection schema.
+- Keep concurrent script writes from replacing a secret without permission.
+- Preserve the installed debugger when an update fails, and use a new file name when another instance creates a script at the same time.
+- Open HTTP and HTTPS links from Markdown preview. Local anchors still navigate inside the preview.
+- Keep plugin inventory and verification work off the interface thread.
+- Offer the stable release to users of a preview of the same version.
+- Explain that a plugin needs a newer Invoklet when it fails to load because it uses an API this version lacks.
+- Keep the run indicator responsive while generating connection code or disassembling a large build.
+- Keep Results more responsive while displaying large tables or many lines of script output.
+- Reduce memory used by large Results, including output in tabs that have not been opened.
+- Declare the Fontconfig dependency in the Debian package so Results can render on a minimal install.
+
+### Changed
+
+- Render the Results pane with TervForge.HtmlRenderer.Avalonia.
+
+## [0.13.0] — 2026-11-23
+
+Install connectors and themes on demand from **Preferences → Plugins**. If an existing script
+uses a connector, install that connector and its dependencies before running the script.
+
+### Added
+
+- `Util.Code(...).Dump()` displays C#, SQL, JSON, XML, and plain text as code blocks with a copy action.
+- Added `--plugins-dev <directory>` for plugin development, with a visible warning when enabled.
+- Added a Plugins page in Preferences for startup diagnostics and changes that require a restart.
+- Added interface theme packages and VS Code TextMate themes to Preferences → Appearance.
+- Added theme package installation, removal, enable/disable controls, and content verification status to Preferences → Plugins.
+- Grouped the light and dark palettes of VS Code, Rider, and VS 2022 into one plugin per theme family.
+- Added standard .NET packing for theme NuGet packages and local installation of theme `.nupkg` files.
+- VS Code, Rider, and VS 2022 themes are available from the Invoklet plugins repository.
+- Install and remove third-party connector packages in Preferences → Plugins with explicit approval before code runs.
+- Disable dependent plugins when their dependency is disabled in Preferences.
+- Show a "Content changed" state in Preferences → Plugins when installed plugin files no longer match their approval, and block removal of a plugin that other installed plugins depend on, naming them.
+- Install plugins in Preferences → Plugins from NuGet packages (`.nupkg`) with the **Install package…** button.
+- List the plugins of the public Invoklet plugin feed (no sign-in) in Preferences → Plugins → Available plugins and install the newest version that works with this Invoklet, through the same review and approval as a package file.
+- When installing from the plugin feed, offer missing dependencies and ask for approval of each package before installing.
+- The plugin feed accepts package IDs with a publisher prefix, such as `tervforge.invoklet.connector.postgres` for the `invoklet.connector.postgres` plugin.
+- Avoid loading plugins for CLI help and version commands, enforce archive size limits during extraction, and preserve successful removal if staging cleanup fails.
+
+### Fixed
+
+- Show when a saved interface theme is unavailable while keeping it selected in settings.
+- Loaded plugin dependencies when the plugin folder is reached through a symbolic link, such as `/var` on macOS or `/home` on some Linux systems.
+
+- Asked for Secret Store access again after an externally changed script is reloaded and saved.
+- Rejected malformed Windows stream paths in Path Store while accepting valid NTFS streams.
+- Cancelled Rename Symbol if the script changes before the edit can be applied.
+- Passed PostgreSQL and SQL Server connection strings to the script at startup without embedding their values in the generated assembly.
+- Passed HTTP and OpenAPI header values and gRPC metadata values through the same startup channel.
+- Kept connection schema refreshes visible and prevented an older read from replacing a newer result after a credential change.
+- Rejected new wildcard patterns in Windows Path Store entries while allowing older entries to be repaired.
+- Kept parallel `Util.GetPath` calls from receiving each other's responses and rejected duplicate names in `paths.json`.
+- Kept concurrent secret reads from restoring old values after an update or removal.
+- Scoped unsaved-script secret permissions to one run and required a new permission after external edits.
+- Preserved unrelated files when cleaning up interrupted store writes and rejected duplicate secret names in JSON.
+- Accepted extended Windows paths with forward slashes and rejected invalid Windows path characters.
+- Prioritized C# import fixes over type generation and refreshed analysis after imports.
+- Kept member completion scoped to the receiver, including queries against generated connections.
+- Kept editor suggestions open while dragging their scrollbar.
+- Discarded pending completion results after moving the caret or editing their context.
+- Counted distinct diagnostics when deciding whether to show Fix All in the lightbulb menu.
+- Applied Fix All to Roslyn analyzer diagnostics in the selected method, class, or script.
+- Applied accessibility style changes to live Roslyn diagnostics and refreshed analysis on existing code.
+- Rejected stale code actions after a context change and showed when a script change cancelled Fix All.
+- Refreshed lightbulb actions when references or other analysis context changed without an edit.
+- Applied script warning suppression from the start of the script and hid suppression for compiler errors.
+
+### Changed
+
+- C# accessibility diagnostics now honor the configured style. With the default `omit_if_default`, IDE0040 suggests removing redundant access modifiers.
+- The HTTP, gRPC, SQLite, PostgreSQL and SQL Server connectors are installed separately as NuGet plugins through Preferences → Plugins. The installer also accepts shared library packages and packages up to 256 MB.
+
+## [0.12.2] — 2026-11-10
+
+### Added
+
+- C# settings now control the Roslyn accessibility-modifier style, including whether accessibility
+  modifiers are always required, omitted, or required only for non-interface members.
+
+### Changed
+
+- The Roslyn lightbulb menu now keeps diagnostic actions within two levels and shows clear,
+  icon-supported actions for fixes, refactorings, and suppressions.
+- Refactorings and conversions are grouped together, with separators only inside their related
+  groups.
+
+## [0.12.1] — 2026-11-09
+
+### Added
+
+- Connection fields can insert a value from the local secret store through the context menu.
+
+### Changed
+
+- Updated the Avalonia UI libraries to 12.1.6.
+- The Roslyn lightbulb menu groups fixes by scope and offers Fix All and suppression actions.
+- New scripts no longer receive an automatic Markdown title based on the file name.
+
+## [0.12.0] — 2026-11-07
+
+### Added
+
+- Path Store (Tools → Path Store): named paths on this machine, such as a workspace or a data folder, that a script
+  reads with `Util.GetPath("name")` instead of keeping the path in the script. Works from the window and the command line.
+
 ## [0.11.9] — 2026-11-07
 
 ### Added
@@ -108,7 +234,7 @@ Notable changes in each Invoklet release. Downloads are on the
   The **+** button follows the last tab, the list of all tabs stays at the right edge, where tabs no
   longer slide under the buttons, and the strip's scroll bar is a thin line under the tabs.
 - A tab can be moved to a window of its own: drop it well below the strip or outside the window, or
-  use **Move to New Window** in its context menu. The window has its own tabs, editor and results.
+  use **Move to New Window** in its context menu. The window shows one tab without the tab strip; closing it returns the tab to the main window.
 - Typing a value into an argument set no longer takes the focus off the field after each key.
 - The compiler's warnings are no longer added to the Results: the editor already underlines them.
   The `invoklet` command still writes them to standard error, and `--quiet` (`-q`) leaves them out.
@@ -1276,3 +1402,8 @@ better choice. RunPad began as DotPad two days after the last commit to the fork
 [0.11.7]: https://github.com/tervforge/invoklet/releases/tag/v0.11.7
 [0.11.8]: https://github.com/tervforge/invoklet/releases/tag/v0.11.8
 [0.11.9]: https://github.com/tervforge/invoklet/releases/tag/v0.11.9
+[0.12.0]: https://github.com/tervforge/invoklet/releases/tag/v0.12.0
+[0.12.1]: https://github.com/tervforge/invoklet/releases/tag/v0.12.1
+[0.12.2]: https://github.com/tervforge/invoklet/releases/tag/v0.12.2
+[0.14.0]: https://github.com/tervforge/invoklet/releases/tag/v0.14.0
+[0.13.0]: https://github.com/tervforge/invoklet/releases/tag/v0.13.0
