@@ -10,6 +10,15 @@ description: What changed in each Invoklet release.
 Notable changes in each Invoklet release. Downloads are on the
 [releases page](https://github.com/tervforge/invoklet/releases).
 
+## [0.14.1] — 2026-12-04
+
+### Changed
+
+- Keep Results responsive as scripts add tables or other output to a long page. When possible,
+  Invoklet lays out only the new output.
+- Make large Results smoother to scroll and reduce the memory they use.
+- Use all CPU cores for garbage collection to reduce pauses during memory-intensive runs.
+
 ## [0.14.0] — 2026-12-02
 
 Manage plugin updates and rollbacks in Preferences. This release also reduces the memory used
@@ -1408,3 +1417,4 @@ better choice. RunPad began as DotPad two days after the last commit to the fork
 [0.12.2]: https://github.com/tervforge/invoklet/releases/tag/v0.12.2
 [0.14.0]: https://github.com/tervforge/invoklet/releases/tag/v0.14.0
 [0.13.0]: https://github.com/tervforge/invoklet/releases/tag/v0.13.0
+[0.14.1]: https://github.com/tervforge/invoklet/releases/tag/v0.14.1
