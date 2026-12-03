@@ -43,9 +43,26 @@ require unlocking the keychain.
 
 The first time a script asks for a secret, or saves one with `Util.SetSecret`, Invoklet asks whether it may: **Don't Allow** (the
 script gets `UnauthorizedAccessException`, and the next run asks again), **Allow Once** (until Invoklet is closed) or **Always Allow**
-(remembered for that file in Invoklet's settings, with its contents). Allow only a script you trust: a script can send what it reads
-anywhere. Your own edits, saved in Invoklet, keep the script allowed; if another program changes the file (a new download, a copy
-put in its place), Invoklet asks again. A script allowed earlier that replaces or removes a secret already in the store asks
+(remembered for the script version being launched). Invoklet checks the same permission before a connection schema request can
+send a stored secret to the server. Allow only a script you trust: a script can send what it reads anywhere. Your own edits,
+saved in Invoklet, keep the script allowed. If another program changes the file, Invoklet asks again when you launch that version. A script allowed earlier that replaces or removes a secret already in the store asks
 **Replace** or **Remove** for that one secret. The scripts you always allowed are listed in **Tools → Secret Store** under
 **Scripts allowed to use secrets**; **Revoke** takes a script's access away at once, and it is asked again the next time. Stopping
 a script while the question is open closes it. The command-line runner doesn't ask, since you started the script yourself.
+
+For an unsaved script or **Execute Selection**, permission applies to the current run. In the script's **Dependencies** window,
+permission to refresh a connection with a secret applies to that refresh.
+
+## Named paths
+
+Use **Tools → Path Store** to name a file or folder that can be in a different place on each machine.
+Enter a full path or start it with `~` for your home folder. You can save a path before its file or
+folder exists. When it moves, update the entry in Path Store and keep using the same name in your scripts.
+
+```csharp
+var dataFolder = Util.GetPath("data");
+```
+
+Names are case-insensitive. An unknown name throws `KeyNotFoundException`.
+Path Store saves plain text in `paths.json`. The app and the CLI use the same file, and
+`INVOKLET_PATHS_FILE` can point both at another one. Scripts read named paths without a prompt.

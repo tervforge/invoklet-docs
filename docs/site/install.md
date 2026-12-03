@@ -36,9 +36,12 @@ list:
 
     | File | What it is |
     | --- | --- |
-    | `invoklet_<version>_amd64.deb` | Debian/Ubuntu package. Install it with `sudo dpkg -i invoklet_*.deb` or your software center. It puts `invoklet` on `PATH` and adds a menu entry. |
+    | `invoklet_<version>_amd64.deb` | Debian/Ubuntu package. Install it with `sudo apt install ./invoklet_*.deb` or your software center. It puts `invoklet` on `PATH` and adds a menu entry. |
     | `Invoklet-x86_64.AppImage` | Single-file portable build. Make it executable (`chmod +x`) and run it. Nothing is installed system-wide. |
     | `Invoklet-linux-x64.tar.gz` | Archive. Unpack it and run `Invoklet`. |
+
+    The AppImage and tar.gz builds use the system Fontconfig library. On Debian or Ubuntu,
+    install it with `sudo apt install libfontconfig1`.
 
 ## macOS
 
