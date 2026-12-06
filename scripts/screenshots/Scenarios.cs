@@ -344,10 +344,10 @@ public static class Scenarios
         await Pump(1500);
         var vm = (DependenciesWindowViewModel)window.DataContext!;
         vm.LocalFilter = "Humanizer";
-        vm.SearchText = "Humanizer";
-        await WaitUntil(() => vm.OnlinePackages.Count > 0, 60000, "online results");
+        vm.Online.SearchText = "Humanizer";
+        await WaitUntil(() => vm.Online.Packages.Count > 0, 60000, "online results");
         await Pump(1000);
-        vm.SelectedOnlinePackage = vm.OnlinePackages[0];
+        vm.Online.SelectedPackage = vm.Online.Packages[0];
         await Pump(5000);
         Capture(window, "dependencies.png");
         window.Close();
