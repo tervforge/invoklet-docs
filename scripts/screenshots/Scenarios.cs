@@ -119,6 +119,7 @@ public sealed class Ctx : IAsyncDisposable
         Tabs.Commands.Bindings[KeyCommands.RunOrContinue]();
         await WaitUntil(() => !tab.EnableRunButton, 10000, "run start");
         await WaitUntil(() => tab.EnableRunButton, 120000, "run end");
+        if (tab.HadRunError) throw new InvalidOperationException("The script failed; its Results show the error.");
         await Pump(1500);
     }
 
@@ -172,14 +173,8 @@ public static class Scenarios
 
     public static void ScrollResultsHome(Ctx c)
     {
-        foreach (var panel in c.Window.GetVisualDescendants().OfType<Invoklet.Avalonia.HtmlRenderer.HtmlPanel>())
-        {
-            var bar = (Avalonia.Controls.Primitives.ScrollBar?)typeof(Invoklet.Avalonia.HtmlRenderer.HtmlPanel)
-                .GetField("_verticalScrollBar", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(panel);
-            if (bar is null) continue;
-            bar.Value = 0;
-            typeof(Invoklet.Avalonia.HtmlRenderer.HtmlPanel).GetMethod("UpdateScrollOffsets", BindingFlags.NonPublic | BindingFlags.Instance)?.Invoke(panel, null);
-        }
+        foreach (var view in c.Window.GetVisualDescendants().OfType<OutputHtmlView>())
+            view.OutputScroll.ScrollToHome();
     }
 
     public static async Task Caret(EditorsTabItemControl ctrl, int line, int column)
@@ -349,10 +344,10 @@ public static class Scenarios
         await Pump(1500);
         var vm = (DependenciesWindowViewModel)window.DataContext!;
         vm.LocalFilter = "Humanizer";
-        vm.SearchText = "Humanizer";
-        await WaitUntil(() => vm.OnlinePackages.Count > 0, 60000, "online results");
+        vm.Online.SearchText = "Humanizer";
+        await WaitUntil(() => vm.Online.Packages.Count > 0, 60000, "online results");
         await Pump(1000);
-        vm.SelectedOnlinePackage = vm.OnlinePackages[0];
+        vm.Online.SelectedPackage = vm.Online.Packages[0];
         await Pump(5000);
         Capture(window, "dependencies.png");
         window.Close();

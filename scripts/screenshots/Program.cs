@@ -229,7 +229,7 @@ public static class Program
         }
         if (Light) name = Path.GetFileNameWithoutExtension(name) + "_light.png";
         var path = Path.Combine(Out, name);
-        final.Save(path);
+        final.Save(path, PngBitmapEncoderOptions.Default);
         final.Dispose();
         Console.WriteLine($"     saved {path} {window.PixelSize.Width}x{window.PixelSize.Height}");
     }

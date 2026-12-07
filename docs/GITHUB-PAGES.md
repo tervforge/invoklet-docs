@@ -116,7 +116,7 @@ settings kept in memory and a temporary Invoklet Queries folder filled from
 `docs/site/examples`, so the captures never show your own settings, scripts or file paths.
 
 To regenerate them after a release (Windows, with `../invoklet` checked out at that
-release, a .NET 10 SDK, the `netcoredbg` that Invoklet's first-run setup installs or
+release and `../invoklet-plugins` beside it for the connection drivers, a .NET 10 SDK, the `netcoredbg` that Invoklet's first-run setup installs or
 `INVOKLET_NETCOREDBG` pointing at one, and network access):
 
 ```bash
