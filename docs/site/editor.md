@@ -52,7 +52,9 @@ static class NumberExtensions
 ```
 
 The same applies to generic extension methods and custom `GetAwaiter` methods used by
-an asynchronous `Main`. With a .NET 10 target, C# 14 extension blocks are supported too.
+an asynchronous `Main`. With a .NET 10 target, C# 14 extension blocks are supported too, and
+with a .NET 11 target C# 15 too: unions, `closed` types, extension indexers, labeled `break`
+and `continue`, and collection expression arguments (see the [C# 15 examples](examples.md#c-15)).
 Keep extension classes at script level, rather than nesting them inside another class.
 Other helper types remain nested in the query. If an extension class uses a helper type,
 make that type `internal` or `public` so it is accessible from the extension class.

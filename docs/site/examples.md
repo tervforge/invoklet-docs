@@ -87,6 +87,42 @@ Sum of squares 1..5
 55
 ```
 
+## C# 15
+
+These three samples are in the **C# 15** folder of **Samples**. They target .NET 11
+(`targetSdk: net11.0`) and need the .NET 11 SDK; on an older SDK they don't compile.
+
+### unions.inv
+
+[Download `unions.inv`](examples/unions.inv) · Statements
+
+A `union Pet(Cat, Dog)` and a `switch` that handles both cases, then a union that holds
+another union or a string. It prints:
+
+```text
+Tom the cat has 9 lives
+Rex is a Beagle
+Felix the cat has 7 lives
+```
+
+The **Pets** and **Lookups** blocks show the case each union holds, each cat or dog with
+its own members.
+
+### closed-hierarchies.inv
+
+[Download `closed-hierarchies.inv`](examples/closed-hierarchies.inv) · Statements
+
+A `closed record Shape` with three subtypes and a `switch` over them with no `_` fallback.
+The **Areas** table lists Circle 7.07, Rectangle 6 and Square 16.
+
+### more-csharp-15.inv
+
+[Download `more-csharp-15.inv`](examples/more-csharp-15.inv) · Program
+
+Labeled `break`, a collection expression with `with(...)` arguments and an extension
+indexer. It dumps the pair `(3, 7)`, the names Ada, Grace and Linus (duplicates that differ
+only in case removed) and the fourth even number, `6`.
+
 ## analyzer-diagnostics.inv
 
 [Download `analyzer-diagnostics.inv`](examples/analyzer-diagnostics.inv) · Statements ·
