@@ -71,7 +71,7 @@ are shown in the setup window. If both are already configured, the main window o
 ### Install through Invoklet
 
 1. Click **Install** beside **.NET SDK**. Invoklet downloads Microsoft's installation
-   script and installs the .NET 10 SDK into `~/.dotnet` for your account.
+   script and installs the latest release of the .NET 11 SDK into `~/.dotnet` for your account.
 2. Wait for the operation to finish and the SDK check to succeed.
 3. To use breakpoints and step through code, click **Install** beside **netcoredbg**.
    Invoklet downloads the matching debugger from Samsung's GitHub releases into its data folder.

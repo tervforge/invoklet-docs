@@ -5,8 +5,8 @@ checks the manifest, loads the entry assembly and calls `IConnectionPlugin.Regis
 startup. GUI and CLI use the same loader.
 
 The Invoklet source checkout contains a working example under
-`tests/fixtures/plugins/SampleHttpConnector/`. Its project targets .NET 10 through the
-repository's build settings and references `Invoklet.Plugins`, `Invoklet.Contracts` and
+`tests/fixtures/plugins/SampleHttpConnector/`. Its project targets .NET 10, so it loads in
+Invoklet on .NET 10 and on .NET 11, and references `Invoklet.Plugins`, `Invoklet.Contracts` and
 `Invoklet.Format.MdRun` as projects of that checkout. A connector of your own references them as
 NuGet packages; see [Contract packages and dependencies](plugin-authoring.md#2-contract-packages-and-dependencies).
 The connectors that ship with Invoklet are full examples: they live in the

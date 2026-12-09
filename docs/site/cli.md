@@ -18,11 +18,11 @@ macros) and `namespaces` the same way the Invoklet window does.
 
     The runner is the `Invoklet.Cli` project in the
     [Invoklet source code](https://github.com/tervforge/invoklet). Build it from a clone with
-    the .NET 10 SDK:
+    the .NET 11 SDK:
 
     ```bash
     dotnet build src/main/Invoklet.Cli -c Release
-    dotnet src/main/Invoklet.Cli/bin/Release/net10.0/invoklet.dll path/to/script.inv
+    dotnet src/main/Invoklet.Cli/bin/Release/net11.0/invoklet.dll path/to/script.inv
     ```
 
     Or run it straight from source:
