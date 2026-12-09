@@ -87,6 +87,67 @@ Sum of squares 1..5
 55
 ```
 
+## C# 9 to C# 14
+
+The **C# 9** to **C# 14** folders of **Samples** show what each C# version added. Each sample
+targets the oldest .NET whose C# has its features: C# 10 is the C# of .NET 6, C# 11 of .NET 7,
+C# 12 of .NET 8, C# 13 of .NET 9 and C# 14 of .NET 10. C# 9 came with .NET 5, which Invoklet
+doesn't run scripts on, so its sample targets .NET 6, whose C# 10 includes C# 9.
+
+When that SDK isn't installed, the sample runs on the newest SDK you have, and the editor and
+`invoklet run` warn that the `targetSdk` isn't available. A newer C# compiles all of them.
+
+### records-and-patterns.inv
+
+[Download `records-and-patterns.inv`](examples/records-and-patterns.inv) · Statements · C# 9
+
+Records with value equality and `with` copies, an `init`-only property, target-typed `new`
+and the `and`, `or`, `not` and relational patterns. The **Temperatures** table describes
+-5 °C as freezing and 40 °C as too hot.
+
+### record-structs-and-property-patterns.inv
+
+[Download `record-structs-and-property-patterns.inv`](examples/record-structs-and-property-patterns.inv) · Statements · C# 10
+
+A `record struct`, an extended property pattern (`{ Address.Country: "Norway" }`), a constant
+interpolated string and lambdas with a natural type and an explicit return type.
+
+### raw-strings-and-list-patterns.inv
+
+[Download `raw-strings-and-list-patterns.inv`](examples/raw-strings-and-list-patterns.inv) · Statements · C# 11
+
+A raw interpolated JSON string, list patterns that tell arrays apart by their shape, and a
+UTF-8 string literal (`"héllo"u8` is 6 bytes).
+
+### required-members-and-generic-math.inv
+
+[Download `required-members-and-generic-math.inv`](examples/required-members-and-generic-math.inv) · Statements · C# 11
+
+`required` properties, and one generic `Sum` for `int`, `double`, `decimal` and a `Money`
+type of its own, through static abstract interface members.
+
+### primary-constructors-and-collections.inv
+
+[Download `primary-constructors-and-collections.inv`](examples/primary-constructors-and-collections.inv) · Statements · C# 12
+
+A class with a primary constructor, collection expressions with `..` spreads, a `using` alias
+for a tuple, a lambda with a default parameter and an inline array.
+
+### params-collections-and-lock.inv
+
+[Download `params-collections-and-lock.inv`](examples/params-collections-and-lock.inv) · Statements · C# 13
+
+`params` spans and lists, a `lock` on the new `Lock` type from many threads, the `\e` escape,
+`^` indexes in an object initializer and a `ref struct` that implements an interface.
+
+### extension-members-and-field.inv
+
+[Download `extension-members-and-field.inv`](examples/extension-members-and-field.inv) · Program · C# 14
+
+Extension properties and a static extension method in an `extension` block, a property that
+uses the `field` keyword, null-conditional assignment, `nameof(Dictionary<,>)` and a lambda
+with an `out` parameter and no types.
+
 ## C# 15
 
 These three samples are in the **C# 15** folder of **Samples**. They target .NET 11

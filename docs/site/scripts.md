@@ -162,6 +162,8 @@ Visual Basic scripts import the same list. Add anything else to `namespaces`, or
 
 C# scripts compile with nullable reference types enabled and the default C# language
 version of the selected SDK (for example C# 14 for .NET 10 and C# 15 for .NET 11).
+The [C# 9 to C# 14](examples.md#c-9-to-c-14) and [C# 15](examples.md#c-15) examples show
+what each version added.
 
 ## Conditional code for Invoklet
 
