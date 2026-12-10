@@ -90,7 +90,7 @@ copies of these assemblies, so a plugin never carries them.
 
 Keep `net10.0` even when you build with the .NET 11 SDK. A plugin built for .NET 10 loads in
 Invoklet on .NET 10 and on .NET 11; one built for `net11.0` loads only in Invoklet on .NET 11. The
-contract packages from 1.2.1 contain both, so either target references them.
+contract packages from 1.3.0 contain both, so either target references them.
 
 The contract packages are published to the Tervforge GitHub Packages feed,
 `https://nuget.pkg.github.com/tervforge/index.json`. GitHub Packages asks for a sign-in even for
