@@ -220,7 +220,7 @@ dotnet pack -c Release -o artifacts/packages
 ```
 
 This makes `artifacts/packages/example.connector.http.1.0.0.nupkg`. Check it the way a user
-will: start Invoklet without `--plugins-dev`, select **Preferences → Plugins → Install package…**,
+will: start Invoklet without `--plugins-dev`, select **Preferences → Plugins →** **Install a plugin package from a file**,
 choose the file, approve it and restart. The package must have the manifest and the plugin's
 files under `plugin/`, at most 2048 files and 256 MB, and no links.
 
@@ -231,7 +231,7 @@ Pick one or more of these ways to let people install your plugin.
 ### Attach the package to a release
 
 Upload the `.nupkg` to a release page, such as a GitHub release of your repository. Users
-download it and install it with **Install package…**. This needs no feed and works for everyone.
+download it and install it with **Install a plugin package from a file** in **Preferences → Plugins**. This needs no feed and works for everyone.
 
 ### Publish to a public NuGet feed
 
@@ -255,7 +255,7 @@ package when:
 
 Invoklet does not send credentials to feeds, so a feed that needs a sign-in, such as GitHub
 Packages, can't be browsed from the Plugins page. Users of such a feed download the package and
-install it with **Install package…**.
+install it with **Install a plugin package from a file** in **Preferences → Plugins**.
 
 ### Propose it for the Invoklet plugin feed
 

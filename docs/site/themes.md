@@ -26,7 +26,7 @@ Themes from the Invoklet plugin feed, such as VS Code, Rider and VS 2022, are li
 [Install from the plugin feed](install-plugins.md#install-from-the-plugin-feed). To install a
 package file instead:
 
-1. Open **Preferences → Plugins**, select **Install package…** and choose the NuGet package
+1. Open **Preferences → Plugins**, select **Install a plugin package from a file** and choose the NuGet package
    (`.nupkg`). It must contain the manifest and its theme files under `plugin/`; see
    [Create a theme](create-theme.md#build-a-nuget-package).
 2. Review the package ID, version, publisher and source, then select **Approve and install**.
