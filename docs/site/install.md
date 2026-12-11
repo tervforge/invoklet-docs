@@ -45,7 +45,7 @@ list:
 
 ## macOS
 
-For architecture selection, first-launch approval, SDK setup and troubleshooting, see
+For a step-by-step walkthrough and solutions to common problems, see
 [Installing Invoklet on macOS](install-macos.md).
 
 1. Open the disk image for your Mac.
@@ -97,12 +97,13 @@ window opens first. For each item it shows ✅ or ❌, a **Browse…** button to
 existing executable, and an **Install** button:
 
 - **Install** for the .NET SDK downloads Microsoft's official `dotnet-install` script
-  and installs the latest .NET 10 SDK for your user account: `%LOCALAPPDATA%\Microsoft\dotnet`
+  and installs the latest release (never a preview) of the newest .NET that Invoklet supports,
+  .NET 11, for your user account: `%LOCALAPPDATA%\Microsoft\dotnet`
   on Windows, `~/.dotnet` on macOS and Linux.
 - **Install** for netcoredbg downloads the latest release for your system from the
   [Samsung/netcoredbg](https://github.com/Samsung/netcoredbg/releases) GitHub releases
   and extracts it into Invoklet's data folder (see
-  [Where Invoklet stores data](reference.md#where-invoklet-stores-data)).
+  [Where Invoklet stores data](data-locations.md)).
 
 Before anything is downloaded, a dialog names the version and the folder it goes to; **Cancel**
 installs nothing.
@@ -122,23 +123,24 @@ installed to, then the usual install folders of your system, and `~/.dotnet` las
 A script runs on the .NET version its `targetSdk` names, and the SDK drop-down in the
 toolbar above the editor shows and changes it:
 
-- **latest (.NET 10.0.100)** — the newest installed stable SDK; the file keeps
+- **latest (.NET 11.0.101)** — the newest installed stable SDK; the file keeps
   `targetSdk: latest`, so the script moves to a newer SDK when you install one.
 - **.NET 8.0.400** and the other entries — the newest installed SDK of each .NET version
-  from .NET 6 to .NET 10; picking one writes its version (`targetSdk: net8.0`) to the file.
-  An SDK newer than .NET 10, a preview included, is not listed until Invoklet's C# compiler
+  from .NET 6 to .NET 11; picking one writes its version (`targetSdk: net8.0`) to the file.
+  An SDK newer than .NET 11, a preview included, is not listed until Invoklet's C# compiler
   supports it.
 - The list comes from the *Dotnet path* in **Preferences → Languages → .NET** (by default the
   `dotnet` on `PATH`): SDKs installed beside another `dotnet` don't appear.
 
 If the version a script names isn't available, it runs on the newest SDK: the Results tab
 starts with a warning, and the status bar shows *net6.0 (not available)*. The
-[command-line runner](cli.md) follows the same rule. See [Front matter](scripts.md#front-matter).
+[command-line runner](cli.md) follows the same rule. See [Front matter](inv-format.md#front-matter).
 
 ## Updating and uninstalling
 
-Invoklet does not update itself. To update, download the new version from the
-[releases page](https://github.com/tervforge/invoklet/releases):
+Invoklet does not update itself, but once a day it checks for a newer release and shows a notice
+above the editor when there is one; **Help → About Invoklet** checks too. To update, download
+the new version from the [releases page](https://github.com/tervforge/invoklet/releases):
 
 - **Windows installer**: install the new `.msi` over the old one. Uninstall from
   *Add or remove programs*.
@@ -148,4 +150,4 @@ Invoklet does not update itself. To update, download the new version from the
 - **macOS**: replace or delete `Invoklet.app` in Applications.
 
 Your scripts and settings live outside the application folder, so updating or removing
-Invoklet does not delete them. See [Where Invoklet stores data](reference.md#where-invoklet-stores-data).
+Invoklet does not delete them. See [Where Invoklet stores data](data-locations.md).

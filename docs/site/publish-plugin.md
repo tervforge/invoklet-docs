@@ -1,3 +1,8 @@
+---
+title: Create and publish a plugin
+description: Build a first Invoklet connector plugin, try it, pack it and publish it.
+---
+
 # Create and publish a plugin
 
 This walkthrough builds a small connector plugin from an empty folder, tries it in Invoklet,
@@ -79,9 +84,9 @@ packs the published plugin under `plugin/` in the package:
     <PayloadDirectory>$(BaseIntermediateOutputPath)plugin-payload/</PayloadDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Invoklet.Plugins" Version="1.0.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Invoklet.Contracts" Version="1.0.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Invoklet.Format.MdRun" Version="1.0.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Plugins" Version="1.3.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Contracts" Version="1.3.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Format.MdRun" Version="1.3.0" ExcludeAssets="runtime" />
     <None Include="invoklet-plugin.json" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="PackPluginPayload" BeforeTargets="_GetPackageFiles">
@@ -220,7 +225,7 @@ dotnet pack -c Release -o artifacts/packages
 ```
 
 This makes `artifacts/packages/example.connector.http.1.0.0.nupkg`. Check it the way a user
-will: start Invoklet without `--plugins-dev`, select **Preferences → Plugins → Install package…**,
+will: start Invoklet without `--plugins-dev`, select **Preferences → Plugins →** **Install a plugin package from a file**,
 choose the file, approve it and restart. The package must have the manifest and the plugin's
 files under `plugin/`, at most 2048 files and 256 MB, and no links.
 
@@ -231,7 +236,7 @@ Pick one or more of these ways to let people install your plugin.
 ### Attach the package to a release
 
 Upload the `.nupkg` to a release page, such as a GitHub release of your repository. Users
-download it and install it with **Install package…**. This needs no feed and works for everyone.
+download it and install it with **Install a plugin package from a file** in **Preferences → Plugins**. This needs no feed and works for everyone.
 
 ### Publish to a public NuGet feed
 
@@ -255,7 +260,7 @@ package when:
 
 Invoklet does not send credentials to feeds, so a feed that needs a sign-in, such as GitHub
 Packages, can't be browsed from the Plugins page. Users of such a feed download the package and
-install it with **Install package…**.
+install it with **Install a plugin package from a file** in **Preferences → Plugins**.
 
 ### Propose it for the Invoklet plugin feed
 
@@ -272,8 +277,11 @@ listed there for every user, open an issue or pull request in that repository.
    releases then keep getting the previous version from the feed.
 3. Pack and publish the new package. Never replace a version that was already published: users
    who installed it would keep the old contents under the same version number.
-4. Tell users how to update: remove the old version in **Preferences → Plugins**, install the new
-   one and restart; see [Update a plugin](install-plugins.md#update-a-plugin).
+4. Users who installed from a feed get an **Update** button on the Plugins page; see
+   [Update a plugin](install-plugins.md#update-a-plugin). Users who installed a package file
+   remove the old version in **Preferences → Plugins**, install the new file and restart.
 
-If your plugin depends on another plugin, list that plugin's ID in `dependsOn` and tell users to
-install it too: Invoklet does not install dependencies automatically.
+If your plugin depends on another plugin, list that plugin's ID in `dependsOn`. When users install
+from a feed, Invoklet offers the missing dependencies from the same feed. When they install a
+package file, they must install and enable the dependencies first, so name them in your release
+notes.

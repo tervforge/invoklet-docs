@@ -86,6 +86,19 @@ python3 -m venv /tmp/invoklet-docs-venv
 `--strict` and rerun the link check. Material for MkDocs prints a notice about MkDocs 2.0
 during builds; the pinned MkDocs 1.6 line is what this site uses.
 
+## Theme keys page
+
+`docs/site/theme-keys.md` lists the keys of `ThemeKeyCatalog` in the code repository. After the
+catalog changes, regenerate the tables from the code repository:
+
+```sh
+dotnet run --file build/GenerateThemeKeyTable.cs
+```
+
+Paste only the `##` sections into the page. Keep the page's front matter and its opening
+paragraph, and leave out the generator's own heading and "Generated from" line: they are for
+maintainers, not for readers of the site.
+
 ## Checking the examples
 
 Every `.inv` example except `analyzer-diagnostics.inv` should run cleanly with the
@@ -145,5 +158,5 @@ or a feature changes, adjust its scenario in `Scenarios.cs` and the image's alt 
 The interface uses Invoklet's own themes, Invoklet Midnight and Invoklet Warm Light, with the
 editor's default Dark+ and Light+ colors. The window chrome is Invoklet's own Windows title bar; dialogs are captured without the
 system's title bar. Numbers are formatted with the invariant culture. The GitHub and
-Obsidian screenshots (`github-rpad-preview.png`, `obsidian*.png`) show other programs and
+Obsidian screenshots (`github-inv-preview.png`, `obsidian*.png`) show other programs and
 are captured by hand.

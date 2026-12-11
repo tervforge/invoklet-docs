@@ -64,6 +64,11 @@ What you see in the editor:
   `System.Text.Json` is not imported. If you run now, the Results tab shows
   `(1,16): error CS0103: The name 'JsonSerializer' does not exist in the current context`
   and nothing runs.
+- **Lines 4 and 5** have no underline, although both fail when they run: `300` does not fit in a
+  `byte`, and `3000000000` does not fit in an `int`, so `Parse` throws an `OverflowException`.
+  The compiler cannot see what a string holds, and no analyzer checks it. This is what
+  [analysis does not promise](#what-analysis-does-not-promise).
+
 ### Applying the quick fix
 
 1. Put the caret on line 1. A lightbulb appears in the gutter on that line.

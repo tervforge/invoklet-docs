@@ -17,7 +17,7 @@ Visual Basic gets the lexical features described in [Visual Basic](#visual-basic
 ## Running a selection and restarting
 
 In **Statements** and **Program** mode, select a block and choose **Run → Execute Selection**
-(Ctrl+Shift+E, or Cmd+Shift+E on macOS). Only that block runs, as Statements, with the script's current
+(++ctrl+shift+e++, or ++cmd+shift+e++ on macOS). Only that block runs, as Statements, with the script's current
 arguments, packages, namespaces and references. The command does not save the source file.
 Select complete statements and include any declarations they need: variables from earlier runs
 are not retained. Empty selections do nothing. With a rectangular selection (hold ++alt++ while selecting), only
@@ -28,51 +28,12 @@ run on their own, without the rest of the script: a selection that uses a method
 variable declared outside it fails to compile, and the output says why. Expression scripts have no
 statements to select. Selection execution runs without the debugger.
 
-**Run → Stop and Run Again** (Alt+Shift+X, or Cmd+Shift+F5 on macOS) cancels the current execution, waits for its host to
+**Run → Stop and Run Again** (++alt+shift+x++, or ++cmd+shift+f5++ on macOS) cancels the current execution, waits for its host to
 finish and starts the whole script again using the current debug-mode setting. Pressing it
 repeatedly while cancellation is pending queues only one restart. Stop cancels a queued restart.
 The new full run uses the usual save/conflict checks; cancelling that save prevents execution.
 
 Change or disable both shortcuts in **Preferences → Keyboard**.
-
-## Extension methods in C# Program scripts
-
-In **Program** mode, put extension methods in a top-level static class alongside `Main`:
-
-```csharp
-void Main()
-{
-    Console.WriteLine(21.Twice());
-}
-
-static class NumberExtensions
-{
-    public static int Twice(this int value) => value * 2;
-}
-```
-
-The same applies to generic extension methods and custom `GetAwaiter` methods used by
-an asynchronous `Main`. With a .NET 10 target, C# 14 extension blocks are supported too.
-Keep extension classes at script level, rather than nesting them inside another class.
-Other helper types remain nested in the query. If an extension class uses a helper type,
-make that type `internal` or `public` so it is accessible from the extension class.
-Methods and fields of the query remain members of the query.
-
-## Arranging tabs and windows
-
-A tab that is not chosen shows its state where the chosen tab has its close button: a grey dot when
-nothing has happened to it, a coloured dot for unsaved changes, a triangle while it runs or is debugged, two bars when paused and a warning sign
-when its last run failed. Its tooltip names the state. Pointing at the tab brings the close button back.
-
-Drag a tab along the strip to change the order; a line shows where it will go, and the strip scrolls
-when you carry the tab to one of its ends. Drop the tab well below the strip, or outside the window,
-and it opens in a window of its own; **Move to New Window** in the tab's context menu does the same.
-Such a window shows only that tab, with its editor and results: no tab strip, and the connections and
-scripts panels stay in the main window. Closing the window, or closing the tab with its key, puts the
-tab back into the main window as it was, unsaved changes included. New scripts always open in the
-main window, and opening a script that is already in a window of its own brings that window forward.
-Closing the main window takes every tab back into it before asking about unsaved changes, and quits
-Invoklet; the next launch opens all tabs in the main window.
 
 ## Recovering unsaved tabs
 
@@ -92,30 +53,32 @@ When you close Invoklet with unsaved tabs, it asks once what to do with them:
 - **Keep in Stash** closes without writing the files; the changes come back on the next launch.
 - **Cancel** keeps Invoklet open.
 
-Invoklet waits for pending Save As and file moves before writing the checkpoint. If writing fails,
-the window stays open so you can retry or save your work. Recovery data is stored in the
-`recovery` folder of [Invoklet's data folder](reference.md#where-invoklet-stores-data). A damaged checkpoint can fall back
-to the previous one. Each running instance keeps its own recovery data. On startup Invoklet restores
-the most recent session and also brings in the unsaved drafts of other Invoklet windows that have
-been closed since; a running window's drafts are left alone. A draft of a file that is already
-open comes back as an untitled copy named after the file, so neither version is overwritten: it
-still finds the file's relative references, and it can't be saved over that file or over one
-another tab has open.
+!!! warning "Not an autosave"
+    Recovery works when you exit Invoklet normally. The latest edits are not guaranteed after a
+    crash or a forced quit. Results, running processes, undo history and separate text editor
+    windows are not restored.
 
-The other window's draft data is deleted once Invoklet has kept the restored drafts in two of its
-own checkpoints, so a damaged newest checkpoint can't lose them. Startup reports what it restored
-in a notice above the editor instead of a message box; **Dismiss** hides it. Draft data that cannot be read is kept unchanged and its recovery folders are listed in
-the notice (the text can be selected and copied). Damaged session data is skipped when an older
-readable session is available.
+On startup, a notice above the editor says what was restored; **Dismiss** hides it.
 
-This is recovery on normal exit, not continuous autosave: the latest edits are not guaranteed
-after a crash or forced termination. Results, running processes, undo history and separate text
-editor windows are not restored.
+??? details "How recovery works"
+    - Recovery data is stored in the `recovery` folder of [Invoklet's data folder](data-locations.md).
+      If the newest checkpoint is damaged, Invoklet falls back to the previous one.
+    - Invoklet waits for a pending Save As or file move before writing the checkpoint. If writing
+      fails, the window stays open so you can retry or save your work.
+    - Each running Invoklet window keeps its own recovery data. On startup Invoklet restores the most
+      recent session and also brings in the unsaved drafts of other windows closed since; a running
+      window's drafts are left alone.
+    - A draft of a file that is already open comes back as an untitled copy named after the file,
+      so neither version is overwritten. It can't be saved over that file.
+    - Another window's draft data is deleted once Invoklet has kept the restored drafts in two of
+      its own checkpoints.
+    - Draft data that cannot be read is kept unchanged, and the notice lists its folders so you can
+      copy them.
 
 ## Highlighting
 
 - **Syntax highlighting** uses TextMate grammars for both languages. Choose the color
-  theme in **Preferences → Appearance → Editor theme**; the defaults are *Dark+* and
+  theme in **Preferences → Interface → Editor theme**; the defaults are *Dark+* and
   *Light+*.
 - **Semantic highlighting** (C#) colors identifiers by what they are after Roslyn has
   analyzed the code: types, interfaces, methods, properties, fields, events and
@@ -138,18 +101,14 @@ Completion (C#) opens automatically while you type:
   name;
 - while you type an identifier or keyword.
 
-Press ++ctrl+space++ to open it yourself. The list is filtered by context (no member
+Press ++ctrl+space++ (++ctrl+shift+space++ on macOS, where the system uses Control-Space to
+switch input sources) to open it yourself. The list is filtered by context (no member
 suggestions inside strings or comments, for example), members declared in your own
 script are shown in bold, and overloads are collapsed into one entry.
 
 **Matching**: the list matches the start of a name, then any part of it, then the starts of
 its words: `ArgEnv` or `ae` finds `ArgumentsEnvironment`, `SBu` finds `StringBuilder`. When
 two items match equally well, `Dump` wins over other members.
-
-!!! tip "Control-Space on macOS"
-    macOS may use Control-Space to switch input sources. If the list does not open,
-    rely on automatic completion or assign the input-source switch to a different key in
-    **System Settings → Keyboard → Keyboard Shortcuts**.
 
 **Automatic imports**: the list also offers types from namespaces that are not imported
 yet: from the script's NuGet packages and its own assemblies as soon as you type, and from
@@ -198,7 +157,7 @@ inserts; any other key leaves the code as it is.
 ## Navigation and refactoring
 
 These commands work on the symbol under the caret in C# scripts. The table shows the
-Windows and Linux defaults; see [Keyboard shortcuts](reference.md#keyboard-shortcuts)
+Windows and Linux defaults; see [Keyboard shortcuts](shortcuts.md)
 for the macOS equivalents and custom bindings.
 
 | Command | Key | What it does |
@@ -211,7 +170,7 @@ for the macOS equivalents and custom bindings.
 | Resolve All Usings | ++ctrl+alt+u++ | Adds the namespace for every unresolved type that has exactly one match. |
 | Go to Line | ++ctrl+g++ | Asks for a line number and moves the caret there. |
 
-++f2++ in the file tree renames the selected file instead; the key acts on whichever
+++f2++ in the **Scripts** section renames the selected file instead; the key acts on whichever
 panel has focus.
 
 ## Find and replace
@@ -257,8 +216,6 @@ it stands for. Where several lines share a mark, it shows the most important of 
   from 50% to 200% of the font size set in Preferences.
 
 ### Interface scale and shared code zoom
-
-Available from **Invoklet 0.6.0**.
 
 **Preferences → Interface → Interface scale** changes the size of the interface,
 including code, results, panels, dialogs, icons and click targets. The default is 100%;

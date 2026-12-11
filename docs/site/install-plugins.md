@@ -1,10 +1,15 @@
+---
+title: Install plugins
+description: Install, update, disable and remove Invoklet plugins from the plugin feed or a package file.
+---
+
 # Install plugins
 
 Plugins add features to Invoklet without a new release of the app. There are three kinds:
 
 - **connectors** add connection drivers, such as HTTP/OpenAPI, gRPC, SQLite, PostgreSQL or
   SQL Server, to [Connections](connections.md);
-- **themes** add interface palettes and editor color themes to [Appearance](themes.md);
+- **themes** add interface palettes and editor color themes to the [Interface page](themes.md) of Preferences;
 - **libraries** hold code that several connectors share. You never use a library directly: you
   install it because a connector needs it.
 
@@ -21,10 +26,11 @@ script uses a connection whose driver is not installed, the connection shows
 The Invoklet plugin feed lists the connectors, themes and libraries published by the Invoklet
 project. It is public and needs no account or sign-in.
 
-1. Open **Preferences → Plugins** and select **Check the plugin feed**. The plugins of the feed
-   appear under **Available plugins**. Installed plugins show their current version. Plugins
-   included with Invoklet are marked separately.
-2. Select **Install** next to a plugin.
+1. Open **Preferences → Plugins**. The page checks the feed by itself, with a progress bar while it
+   checks; the **Refresh** button (circular arrows) at the top checks it again. Plugins of the feed
+   that are not installed appear under **Available plugins**, after your installed plugins. Type in
+   **Search plugins** to filter both lists by name, ID or description.
+2. Select the **Install** button (a down arrow) next to a plugin.
 3. Invoklet chooses a version and shows a confirmation dialog with the plugin's name, version,
    publisher and source. A plugin runs with the same permissions as Invoklet: approve only plugins
    you trust. Select **Approve and install**.
@@ -43,7 +49,8 @@ If the feed can't be reached, the page says so, and your installed plugins are n
 To install a plugin that is not in the feed, for example one you downloaded from its author's
 release page:
 
-1. Open **Preferences → Plugins** and select **Install package…**.
+1. Open **Preferences → Plugins** and select **Install a plugin package from a file** (the folder
+   button at the top).
 2. Choose the `.nupkg` file.
 3. Review the name, version, publisher and source, and select **Approve and install** if you trust
    the package.
@@ -63,15 +70,17 @@ to load is not loaded, and its row on the Plugins page names the missing depende
 
 ## Update a plugin
 
-1. In **Preferences → Plugins**, select **Check the plugin feed**.
-2. Select **Update** next to the installed plugin when the feed lists a newer version. Invoklet
-   looks for a newer version that supports the running app and checks its dependencies.
+1. Open **Preferences → Plugins**, or select **Refresh** if it is open. The page checks the feed.
+2. When the feed lists a newer version of an installed plugin, its row says which version is
+   available and has an **Update** button (an up arrow in a circle). Select it. Invoklet looks for a
+   newer version that supports the running app and checks its dependencies; the progress bar shows
+   while it works.
 3. Review the current and proposed versions and select **Approve and update**. If the update
    needs additional packages, approve them too.
 4. Select **Restart now** to start using the new version.
 
 If there is no compatible newer version or you cancel approval, the installed version stays
-selected. A disabled plugin stays disabled after updating. Use **Enable** or **Disable** on
+selected. A disabled plugin stays disabled after updating. Use the on/off switch on
 the **Pending restart** row to set the new version's state before its first start. Earlier
 package files are kept on disk for running Invoklet sessions and deleted when you remove the plugin.
 
@@ -79,8 +88,8 @@ Plugins included with Invoklet are updated with Invoklet itself.
 
 ### Restore the previous version
 
-If an update fails to load, open **Preferences → Plugins** and select **Restore previous
-version** on its installed row. The confirmation shows the version to restore. Invoklet
+If an update fails to load, open **Preferences → Plugins** and select **Restore the previous
+version** (the clock button) on its installed row. The confirmation shows the version to restore. Invoklet
 checks the retained package against its recorded approval, verifies compatibility and
 checks the application and contract requirements of its dependencies before selecting it.
 Restart Invoklet to load the restored version. Further updates keep the earlier restore
@@ -91,13 +100,12 @@ The action is available for updates that recorded the previous package's approva
 
 ## Enable, disable or remove a plugin
 
-Each row on the Plugins page has these buttons:
+Each row on the Plugins page has these controls; hover over a button to see its name:
 
-- **Disable** keeps the plugin installed but stops loading it. Disabling a plugin also disables the
-  plugins that depend on it. To turn a dependent plugin back on, enable its dependencies first,
-  then the plugin itself.
-- **Enable** loads a disabled plugin again.
-- **Remove** deletes a plugin you installed. Plugins included with Invoklet can be disabled but not
+- The on/off switch disables a plugin: it stays installed but is no longer loaded. Disabling a plugin
+  also disables the plugins that depend on it. To turn a dependent plugin back on, enable its
+  dependencies first, then the plugin itself. Switching it on loads a disabled plugin again.
+- **Remove** (the bin button) deletes a plugin you installed. Plugins included with Invoklet can be disabled but not
   removed.
 
 **Remove** is refused while another installed plugin depends on the plugin, even if that plugin's
@@ -106,7 +114,7 @@ refused while the manifest of another installed plugin can't be read, because it
 are unknown; remove or repair that plugin first.
 
 A disabled connector's driver becomes unavailable to scripts after the restart. If you disable or
-remove the theme you are using, **Preferences → Appearance** keeps your choice and uses a built-in
+remove the theme you are using, **Preferences → Interface** keeps your choice and uses a built-in
 palette until the theme is installed again.
 
 ## Plugin states
@@ -118,7 +126,7 @@ palette until the theme is installed again.
 | Disabled | The plugin is installed but turned off. |
 | Unavailable | Invoklet could not find the selected package at startup. An earlier approved version can be restored when available. |
 | Content changed | The installed files no longer match the approved hash, so the plugin is not loaded. For a plugin installed through Preferences, remove it and install the package again to approve the new contents. For a plugin included with Invoklet, reinstall Invoklet. |
-| Pending restart | Installation, an update, a restore, removal, **Enable** or **Disable** takes effect at the next start. **Restart now** appears while such a change is waiting. |
+| Pending restart | Installation, an update, a restore, removal, enabling or disabling takes effect at the next start. **Restart now** appears while such a change is waiting. |
 
 **Restart now** closes Invoklet through its usual exit, which asks about unsaved tabs. If you
 cancel, Invoklet keeps running and nothing is restarted. Otherwise it starts again with the same
@@ -145,6 +153,6 @@ INVOKLET_PLUGIN_FEED=https://example.com/invoklet-plugins/v3/index.json Invoklet
 
 The variable replaces the Invoklet feed while it is set. Invoklet does not send credentials to
 plugin feeds, so a feed that needs a sign-in, such as GitHub Packages, is reported as refusing
-access. Download the package file from such a feed yourself and use **Install package…**.
+access. Download the package file from such a feed yourself and use **Install a plugin package from a file**.
 
 To write a plugin of your own, see [Create and publish a plugin](publish-plugin.md).

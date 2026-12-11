@@ -1,3 +1,8 @@
+---
+title: Plugin authoring guide
+description: Manifest, contract packages, connection API, themes, packing and the release checklist for Invoklet plugins.
+---
+
 # Plugin authoring guide
 
 This page is the complete checklist for building an Invoklet plugin. Invoklet has three public
@@ -81,12 +86,16 @@ copies of these assemblies, so a plugin never carries them.
     <RootNamespace>Example.HttpConnector</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Invoklet.Plugins" Version="1.0.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Invoklet.Contracts" Version="1.0.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Invoklet.Format.MdRun" Version="1.0.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Plugins" Version="1.3.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Contracts" Version="1.3.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Format.MdRun" Version="1.3.0" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>
 ```
+
+Keep `net10.0` even when you build with the .NET 11 SDK. A plugin built for .NET 10 loads in
+Invoklet on .NET 10 and on .NET 11; one built for `net11.0` loads only in Invoklet on .NET 11. The
+contract packages from 1.3.0 contain both, so either target references them.
 
 The contract packages are published to the Tervforge GitHub Packages feed,
 `https://nuget.pkg.github.com/tervforge/index.json`. GitHub Packages asks for a sign-in even for
@@ -205,9 +214,11 @@ resolved secret into generated source or diagnostics.
 
 Implement `ICSharpClientSource` when the connection should be available to scripts. Return a
 `ConnectionClientCode` containing a public sealed C# class named by `ConnectionCodeContext.ClassName`
-with an internal parameterless constructor. Build expressions through `context.Text(...)` (and the
-other context helpers) so secret and environment placeholders are evaluated when the script runs,
-not when the client source is generated.
+with an internal parameterless constructor. Build expressions for connection values through
+`context.RuntimeText(...)`: literal parts are passed to the script when it starts, and secret and
+environment placeholders are evaluated when the script runs, not when the client source is
+generated. `context.Text(...)` does the same for placeholders but writes literal parts into the
+generated source, so use it only for values that are not sensitive.
 
 The returned `Namespaces` list adds namespaces available to the generated script without requiring
 the user to write a `using` directive.
@@ -333,13 +344,15 @@ dotnet pack Example.HttpConnector.csproj -c Release -o artifacts/packages
 ```
 
 Dependencies between plugins are the manifest's `dependsOn`, not NuGet dependencies: Invoklet
-installs and orders plugins by their manifests, and the package lists no dependencies. A user
-installs the plugins a package depends on first.
+installs and orders plugins by their manifests, and the package lists no dependencies. When a
+user installs from a feed, Invoklet offers the missing dependencies; a user who installs a package
+file installs the dependencies first.
 
-Publish the `.nupkg` to your NuGet feed, for example GitHub Packages. Do not publish credentials
-in the project or package. Users select the `.nupkg` in **Preferences → Plugins → Install
-package…**, review the manifest, approve the package and restart Invoklet. No plugin code runs
-before approval and restart.
+Publish the `.nupkg` to a release page or a NuGet feed that can be read without signing in; see
+[Publish the plugin](publish-plugin.md#6-publish-the-plugin). Do not publish credentials in the
+project or package. Users select the `.nupkg` with **Install a plugin package from a file** in
+**Preferences → Plugins**, review the manifest, approve the package and restart Invoklet. No plugin
+code runs before approval and restart.
 
 Package limits: at most 2048 files and 256 MB unpacked, with no links.
 
@@ -347,31 +360,6 @@ A feed package appears under **Preferences → Plugins → Available plugins** w
 ID and its NuGet tags include `plugin`. Invoklet installs the newest version whose manifest
 `minAppVersion` and role contract versions fit the running app, so raise `minAppVersion` when a
 version needs a newer Invoklet: users of older releases then get the previous version.
-
-### How Invoklet's own plugins are released
-
-The invoklet-plugins repository builds, tests and publishes its packages on every push to its
-`main` branch:
-
-- the six connectors share one version, and every theme has its own;
-- a version is published only once GitHub Packages confirms it is not there yet, and a published
-  version is never replaced: a change to a plugin needs a new version in its
-  `invoklet-plugin.json`;
-- the repository's CI builds against a pinned Invoklet commit (`InvokletCommit` in
-  `Directory.Build.props`), and Invoklet's CI checks pull requests against a pinned
-  invoklet-plugins commit; each pin moves together with the versions that need it;
-- after publishing, the same workflow deploys the Invoklet plugin feed to GitHub Pages
-  (`https://tervforge.github.io/invoklet-plugins/v3/index.json`): a static NuGet v3 feed of every
-  published version that anyone can read without signing in. Preferences lists and installs from it.
-
-To build Invoklet with locally built connectors, check out invoklet-plugins beside the Invoklet
-checkout and pack it. Invoklet then includes the packages from
-`../invoklet-plugins/artifacts/packages`:
-
-```sh
-dotnet pack ../invoklet-plugins/PluginPackages.slnx -c Release -o ../invoklet-plugins/artifacts/packages
-dotnet build -c Release
-```
 
 ## 7. Compatibility and release checklist
 

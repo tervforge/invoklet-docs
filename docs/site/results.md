@@ -24,14 +24,17 @@ Under the editor are three tabs:
 
 The button with the panel icon in the toolbar shows or hides the output area.
 
-The **Output settings** gear at the right of the tabs has *Wrap long lines in results*: output,
-errors and `.Dump()` text then wrap at the pane's width instead of scrolling sideways.
-*Head a dump with its expression*, off by default, heads `people.Dump()` with its source text, "people", and an accent bar.
-A heading you pass, as in `people.Dump("Team")`, and the type in the first row of a table always show,
-and nothing has to run again. *Keep the last output after closing*, when off, keeps no output on disk: a script
-opened again starts with empty results, and an earlier file goes when the script is next opened or run. What
-the tab shows stays until then. Each run starts with empty results either way. The same
-menu has the debugger's [exception break options](debugging.md#breaking-on-exceptions).
+The **Output settings** gear at the right of the tabs holds these options. They apply at once,
+without running the script again.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| *Wrap long lines in results* | On | Output, errors and `.Dump()` text wrap at the pane's width instead of scrolling sideways. |
+| *Head a dump with its expression* | Off | `people.Dump()` gets its source text, "people", as a heading with an accent bar. A heading you pass, as in `people.Dump("Team")`, always shows. |
+| *Keep the last output after closing* | On | When off, no output is kept on disk: a script opened again starts with empty results. |
+
+Each run starts with empty results either way. The same menu has the debugger's
+[exception break options](debugging.md#breaking-on-exceptions).
 
 ## `.Dump()`
 
@@ -51,7 +54,8 @@ How values are shown:
 - A collection of objects becomes a table with one column per public property or field.
   A collection of simple values becomes a two-column table (`#`, `Value`).
 - The first row of each table and object has its type and size (`String[2]`, `List<Int32> (2 items)`), an arrow to fold it and a **…** menu; a heading is a line above it.
-- With the results focused, Tab and Shift+Tab go through the arrows and menus, and Enter or Space uses the one marked.
+- With the results focused, ++tab++ and ++shift+tab++ go through the arrows and menus, and ++enter++ or
+  ++space++ uses the one marked.
 - Nested objects and collections start folded: click the arrow to open one in place. All their
   values were read when `.Dump()` ran, up to **3 levels** by default, so they open after the script
   has ended and after a restart. Deeper values show as text.
@@ -61,14 +65,15 @@ How values are shown:
   `null`.
 - Dictionaries, enums, dates, numbers and booleans have their own formatting.
 
-Without a label, the heading is the source text of the dumped expression. For
-`total.Dump()` the heading is `total`.
+Without a label, a dump has no heading. Turn on *Head a dump with its expression* in the
+**Output settings** menu to head it with the source text instead: `total.Dump()` is then headed
+`total`.
 
 ### Overloads
 
 | Call | Effect |
 | --- | --- |
-| `x.Dump()` | Heading is the expression text. |
+| `x.Dump()` | No heading, or the expression text with *Head a dump with its expression* on. |
 | `x.Dump("label")` | Custom heading. |
 | `x.Dump(5)` | Expands nested values 5 levels deep. No heading. |
 | `x.Dump(5, 1)` | 5 levels deep; levels after the first start collapsed (click to expand). |
@@ -111,12 +116,12 @@ A type can control which members `.Dump()` shows by implementing `ICustomMemberP
 
 ## Clearing the results
 
-**Run → Clear Results** (Ctrl+Shift+L, Cmd+Shift+L on macOS) empties the results panel of the current tab. A new run clears it too.
+**Run → Clear Results** (++ctrl+shift+l++, ++cmd+shift+l++ on macOS) empties the Results tab of the current script. A new run clears it too.
 
 ## Saving the results
 
-**File → Export Results as HTML…**, or **Save results as HTML…** in the context menu of the results panel (right click), saves everything
-in the results panel as one HTML page, with the colours of the current theme, that opens in any browser. The suggested name is the
+**File → Export Results as HTML…**, or **Save results as HTML…** in the context menu of the Results tab (right click), saves everything
+in the Results tab as one HTML page, with the colours of the current theme, that opens in any browser. The suggested name is the
 script's own, in its folder. A tab with no results says so instead of saving an empty page.
 
 Every table in the results has a **…** button in its first row. Click it and choose **Export to CSV…** to save that table as a CSV file: the column names
@@ -227,7 +232,7 @@ read from standard input, without echo for a password.
 | `Util.Cmd(…)` | Runs an external program, streams its output into the Results tab and returns its exit code. An overload captures the output into a string instead. |
 
 `Util.Cache` and the `Save…` methods write files under the `UserData` folder inside
-Invoklet's data folder (see [Where Invoklet stores data](reference.md#where-invoklet-stores-data)).
+Invoklet's data folder (see [Where Invoklet stores data](data-locations.md)).
 Cached entries stay there until they expire or you delete the files.
 
 ## Stopping a script

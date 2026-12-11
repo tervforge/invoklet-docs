@@ -1,6 +1,12 @@
+---
+title: Theme keys
+description: Every color, metric and icon key an Invoklet theme can set.
+---
+
 # Interface theme keys
 
-Generated from `ThemeKeyCatalog` by `build/GenerateThemeKeyTable.cs`.
+Every key a [theme](themes.md) can set, grouped by section. The type decides which section of a
+theme file the key goes in: see [Theme file format](themes.md#theme-file-format).
 
 ## Palette and focus ring
 

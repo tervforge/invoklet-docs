@@ -120,4 +120,4 @@ at run time.
 | ++delete++ on an assembly | Remove it from the tree |
 
 These are the Windows and Linux defaults. The macOS keys, and how to change any of them, are in
-[Keyboard shortcuts](reference.md#assembly-explorer).
+[Keyboard shortcuts](shortcuts.md#assembly-explorer).

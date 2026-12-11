@@ -12,16 +12,16 @@ window, or that you have finished it (see [Installation and first run](install.m
 
 Choose **File → New File** or press ++ctrl+n++. Invoklet opens an empty, untitled tab (a Program
 script starts with an empty `Main` method).
-New files use the language and kind set in **Preferences → Editor → New file defaults**,
+New files use the language and kind set in **Preferences → Editor → New files**,
 which are C# and *Statements* unless you changed them.
 
-To pick the language and kind yourself, use **File → New RPad File → C#** or
+To pick the language and kind yourself, use **File → New Invoklet File → C#** or
 **Visual Basic** instead and choose a kind in the dialog.
 
 !!! tip "Shortcuts on macOS"
     This guide gives the Windows and Linux keys. On macOS, use ++cmd++ where they say
     ++ctrl++ for file commands: ++cmd+n++, ++cmd+s++, ++cmd+w++. See
-    [Keyboard shortcuts](reference.md#keyboard-shortcuts) for every key on both systems.
+    [Keyboard shortcuts](shortcuts.md) for every key on both systems.
 
 ## 2. Type the code
 
@@ -36,9 +36,9 @@ languages
     .Dump("Supported languages");
 ```
 
-While you type, completion lists appear after `.`. Press ++ctrl+space++ to open them
-yourself. The editor shows only the code. The file's header and surrounding Markdown are
-managed for you; see [Scripts and .inv files](scripts.md).
+While you type, completion lists appear after `.`. Press ++ctrl+space++
+(++ctrl+shift+space++ on macOS) to open them yourself. The editor shows only the code. The file's header and surrounding Markdown are
+managed for you; see [The .inv file format](inv-format.md).
 
 ## 3. Run it
 
@@ -62,18 +62,18 @@ too long, press ++shift+f5++ or click the **Stop** button next to Run.
 ## 4. Save it
 
 Press ++ctrl+s++. Because the tab is untitled, Invoklet asks where to save it. Save it in
-the **Invoklet Queries** folder in your Documents folder so it appears in the file tree on
+the **Invoklet Queries** folder in your Documents folder so it appears in the **Scripts** section on
 the left. Once a file has a name, every Run saves it first.
 
 ## Try the downloadable version
 
 The same script, with explanatory Markdown around it, is available as
 [`quick-start.inv`](examples/quick-start.inv). Save it in your
-`Documents/Invoklet Queries` folder and click it in Invoklet's file tree, or open it from
+`Documents/Invoklet Queries` folder and click it in the **Scripts** section of the sidebar, or open it from
 anywhere with **File → Open...** (++ctrl+o++).
 
 ## Next steps
 
-- [Scripts and .inv files](scripts.md): kinds, front matter and the file format.
+- [Scripts and kinds](scripts.md): Statements, Program and Expression, and where scripts live.
 - [Results and runtime helpers](results.md): more ways to use `.Dump()`.
 - [Debugging](debugging.md): set a breakpoint and step through this script.

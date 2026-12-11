@@ -24,7 +24,7 @@ them next to the rest of your knowledge base.
 
 - **Reads like a note.** The title and the Markdown before and after the code are rendered
   as usual; the lines that open and close the run block are hidden, so only the code shows.
-- **Properties at a glance.** The [front matter](scripts.md#front-matter) (kind, language,
+- **Properties at a glance.** The [front matter](inv-format.md#front-matter) (kind, language,
   packages and so on) is shown as a read-only *Properties* table, collapsed by default.
 - **Edit notes and code.** Change the title, the description and the documentation after the
   code, or the code itself, with Obsidian's normal Markdown editing.
@@ -51,7 +51,7 @@ You need Obsidian 1.8.7 or later.
    the plugin opens every `.inv` file in it.
 3. Open **Settings → Community plugins**, turn off *Restricted mode* if it is on, and click
    the folder icon next to *Installed plugins* to open the vault's plugins folder.
-4. Unpack the archive into that folder. It contains a `runpad-markdown` folder with the
+4. Unpack the archive into that folder. It contains an `invoklet-markdown` folder with the
    plugin's three files (`main.js`, `manifest.json` and `styles.css`), so you end up with
    `.obsidian/plugins/invoklet-markdown/`.
 5. Back in **Community plugins**, click the reload icon and turn on **Invoklet Markdown**.
@@ -59,21 +59,19 @@ You need Obsidian 1.8.7 or later.
 Your `.inv` files now appear in Obsidian's file list and open in the Markdown editor. If
 they do not appear, turn on **Settings → Files and links → Detect all file extensions**.
 
-To **update** the plugin, unpack the archive from the new release over the old
-`runpad-markdown` folder, then turn **Invoklet Markdown** off and on again (or restart Obsidian).
+To **update** the plugin, unpack the archive from the new release over the
+`invoklet-markdown` folder, then turn **Invoklet Markdown** off and on again (or restart Obsidian).
 
 ## Things to know
 
 - Obsidian keeps its settings in a `.obsidian` folder inside the vault. Leave it in place.
-  Invoklet 0.6.0 hides folders whose names start with a dot, including `.obsidian`, and their
-  contents from the sidebar's **Scripts** section; it does not delete or change them on disk.
-  In Invoklet 0.5.0 those folders are still visible.
-- Avoid editing the same script in Invoklet and Obsidian at the same time. Invoklet rewrites the
-  front matter when it saves (see [How Invoklet edits the file](scripts.md#how-invoklet-edits-the-file)),
-  so make changes in one app and save before switching to the other.
-  If another program changed the disk file, Invoklet now asks before replacing it; choose
-  Save As to keep both versions, Overwrite to replace the disk version, or Cancel to
-  keep editing. It does not automatically merge or reload external edits.
+  Invoklet hides folders whose names start with a dot, including `.obsidian`, from the
+  sidebar's **Scripts** section; it does not delete or change them on disk.
+- Save in one app before you switch to the other. Invoklet rewrites the front matter when it
+  saves (see [How Invoklet edits the file](inv-format.md#how-invoklet-edits-the-file)).
+  When Obsidian saves a script that is open in Invoklet, a tab without unsaved changes reloads
+  by itself; a tab with unsaved changes asks whether to reload or keep your changes. Invoklet
+  never merges the two versions. See [External file changes](scripts.md#external-file-changes).
 - A file whose structure the plugin does not recognise — no front matter, a missing or
   unclosed run block, or several run blocks — opens read-only, so the problem stays visible
   instead of being "fixed" automatically.

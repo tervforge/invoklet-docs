@@ -1,6 +1,11 @@
+---
+title: Themes
+description: Choose interface and editor themes in Invoklet, install theme plugins and read the theme file format.
+---
+
 # Themes
 
-Open **Preferences → Appearance** to choose an interface palette and an editor theme for light
+Open **Preferences → Interface** to choose an interface palette and an editor theme for light
 and dark mode. Editor themes color code in the editor, IL view, Markdown preview and Results.
 
 To make your own palette and package it, follow [Create a theme](create-theme.md).
@@ -12,7 +17,7 @@ launch. VS Code, Rider and VS 2022 are theme packages in the
 [Invoklet plugins repository](https://github.com/tervforge/invoklet-plugins), next to the connectors.
 Each package contains a light and a dark palette.
 
-If your saved palette is unavailable after updating Invoklet, **Preferences → Appearance**
+If your saved palette is unavailable after updating Invoklet, **Preferences → Interface**
 shows which palette is missing and which embedded palette is active. The saved choice is
 kept and is applied again after the package is installed and Invoklet restarts.
 
@@ -26,32 +31,22 @@ Themes from the Invoklet plugin feed, such as VS Code, Rider and VS 2022, are li
 [Install from the plugin feed](install-plugins.md#install-from-the-plugin-feed). To install a
 package file instead:
 
-1. Open **Preferences → Plugins**, select **Install package…** and choose the NuGet package
+1. Open **Preferences → Plugins**, select **Install a plugin package from a file** and choose the NuGet package
    (`.nupkg`). It must contain the manifest and its theme files under `plugin/`; see
    [Create a theme](create-theme.md#build-a-nuget-package).
 2. Review the package ID, version, publisher and source, then select **Approve and install**.
-3. Select **Restart now**, then choose the theme under **Preferences → Appearance**.
+3. Select **Restart now**, then choose the theme under **Preferences → Interface**.
 
-Use **Enable** or **Disable** to set whether a theme package loads on the next start.
-**Remove** is available for user themes installed through Preferences. To replace an installed
-theme with a different version, remove the installed version first.
+The on/off switch sets whether a theme package loads on the next start, and **Remove** deletes
+a theme you installed. A theme from the plugin feed gets an **Update** button when a newer
+version is out; see [Update a plugin](install-plugins.md#update-a-plugin). To replace a theme you
+installed from a file with another version, remove it first and install the new file.
 **Content verified** means the loaded files matched the recorded hash at startup. The other
 states on the Plugins page, and how removal handles dependent packages, are described in
 [Plugin states](install-plugins.md#plugin-states).
 
 For local development, launch the desktop app with `--plugins-dev <directory>`.
-Restart Invoklet after editing the package. Appearance lists themes from the current plugin session.
-
-## Building the NuGet packages
-
-From the root of the custom themes repository, build the three packages with the .NET 10 SDK.
-
-```sh
-dotnet pack ThemePackages.slnx -c Release -o artifacts
-```
-
-Each project under `themes/` packs its manifest and palettes. Keep the project version and
-manifest version in sync when publishing a new version.
+Restart Invoklet after editing the package. The Interface page lists the themes of the current plugin session.
 
 ## Theme file format
 
@@ -109,7 +104,7 @@ For example, `editor/ocean.json` can contain this TextMate rule:
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `name` | Required. A stable ID in the plugin ID format (lower-case segments joined by dots, such as `example.theme.ocean-dark`) and the name displayed in Appearance. The ID must not repeat a built-in palette or a palette from another package. |
+| `id`, `name` | Required. A stable ID in the plugin ID format (lower-case segments joined by dots, such as `example.theme.ocean-dark`) and the name shown in **Preferences → Interface**. The ID must not repeat a built-in palette or a palette from another package. |
 | `base` | `dark` or `light`. The closest declared base wins. A chain without a base uses dark. |
 | `extends` | Optional parent theme ID. Missing parents and cycles produce diagnostics. |
 | `colors` | Color strings such as `#10222B`. |
@@ -146,7 +141,7 @@ invalid value is reported as a warning on the Plugins page and skipped. Numbers 
 0 and 512, and the `Invoklet.Type.*` and `Invoklet.Size.*` keys must be at least 1. The remaining resources
 still apply.
 
-An explicit editor theme selected in Appearance takes precedence over `editor.default`. A
+An editor theme you choose in **Preferences → Interface** takes precedence over `editor.default`. A
 missing or unreadable editor theme falls back to the built-in editor theme for the current mode.
 When settings from an older release are migrated, the legacy Dark+ and Light+ names are
 treated as automatic selections.
@@ -156,7 +151,7 @@ array whose rules each have a `settings` object. Comments and trailing commas ar
 optional `"type"` of `dark`, `light`, `hcDark` or `hcLight` marks it as dark or light;
 otherwise it follows the palette's base. Files that use `include` are not supported. A file that
 cannot be read is skipped with a warning on the Plugins page, and the palette still loads.
-Appearance stores the editor theme as `<palette ID>/<editor theme ID>`, for example
+Invoklet saves the editor theme as `<palette ID>/<editor theme ID>`, for example
 `example.theme.ocean/ocean-code`. An editor theme that a palette inherits from its parent keeps
 the ID of the palette that declares it.
 

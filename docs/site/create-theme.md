@@ -1,3 +1,8 @@
+---
+title: Create a theme
+description: Make a light and dark palette for Invoklet, try it locally and pack it as a plugin.
+---
+
 # Create a theme
 
 A theme is a data plugin. One package can contain a light palette, a dark palette and optional
@@ -39,7 +44,7 @@ TextMate editor themes. Start with a folder named `ocean` containing these three
 }
 ```
 
-Preferences uses the plugin ID (the manifest `id`) to enable or disable both palettes. Appearance saves the
+Preferences uses the plugin ID (the manifest `id`) to enable or disable both palettes. The Interface page saves the
 individual palette IDs. Use unique, stable IDs for your own package and palettes. If you
 extend a palette from another package, put its palette ID in `extends` and its plugin ID
 (the manifest `id`, without a publisher prefix) in the manifest's `dependsOn` array. The two embedded palettes in this example are always
@@ -55,7 +60,7 @@ from the folder that contains `ocean`, substituting your executable path.
 & 'C:\path\to\Invoklet.exe' --plugins-dev (Resolve-Path ./ocean).Path
 ```
 
-Check **Preferences → Plugins** for diagnostics and **Preferences → Appearance** for Ocean
+Check **Preferences → Plugins** for diagnostics and **Preferences → Interface** for Ocean
 Dark and Ocean Light. Restart Invoklet after editing a file.
 
 ## Build a NuGet package
@@ -89,4 +94,4 @@ Keep the manifest and project versions in sync. Include any extra theme assets u
 `editor/ocean.json` at `plugin/editor/ocean.json`.
 
 Close the development session, launch Invoklet normally, and select the generated `.nupkg`
-in **Preferences → Plugins → Install package…**. Approve it and restart.
+in **Preferences → Plugins →** **Install a plugin package from a file**. Approve it and restart.

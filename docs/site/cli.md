@@ -8,21 +8,22 @@ description: Run .inv scripts from a terminal with the invoklet CLI and convert 
 ## The `invoklet` command-line runner
 
 `invoklet` compiles and runs the code block of a `.inv` file in a terminal, without the
-Invoklet window and without the debugger. It is useful for automation and CI. It runs C#
-and Visual Basic scripts and honors `kind`, `packages`, `references` (including the path
-macros) and `namespaces` the same way the Invoklet window does.
+Invoklet window and without the debugger. It runs C# and Visual Basic scripts and honors
+`kind`, `packages`, `references` (including the path macros) and `namespaces` the same way the
+Invoklet window does.
 
-!!! info "Getting the runner"
-    The runner is not included in the release packages. On Linux, the `invoklet` command
-    that the `.deb` package puts on `PATH` starts the Invoklet window, not this runner.
+!!! warning "Not in the release packages yet"
+    The runner is not included in the downloads on the releases page: build it from the source
+    code as shown below. On Linux, the `invoklet` command that the `.deb` package puts on `PATH`
+    starts the Invoklet window, not this runner.
 
     The runner is the `Invoklet.Cli` project in the
     [Invoklet source code](https://github.com/tervforge/invoklet). Build it from a clone with
-    the .NET 10 SDK:
+    the .NET 11 SDK:
 
     ```bash
     dotnet build src/main/Invoklet.Cli -c Release
-    dotnet src/main/Invoklet.Cli/bin/Release/net10.0/invoklet.dll path/to/script.inv
+    dotnet src/main/Invoklet.Cli/bin/Release/net11.0/invoklet.dll path/to/script.inv
     ```
 
     Or run it straight from source:
@@ -81,7 +82,7 @@ invoklet --compile-only report.inv
 invoklet --args-set smoke report.inv
 ```
 
-With no arguments after the script, it gets its [declared arguments](dependencies.md#script-arguments)
+With no arguments after the script, it gets its [declared arguments](arguments.md)
 from the set the file selects, or their defaults; `--args-set NAME` picks another set.
 Arguments following the script replace them all, and a bare `--` after the script passes
 none. Use your shell's normal quoting for spaces or quotes inside one argument.
@@ -140,7 +141,7 @@ Invoklet converts `.linq` query files to `.inv` scripts.
 - **In Invoklet:** choose **File → Import .linq Query...** and pick the `.linq` file.
   Invoklet writes a `.inv` file with the same name **next to the `.linq` file** and opens
   it. If that name is taken, it adds a number (`Query 2.inv`). The file appears in the
-  file tree only if it is inside your Invoklet Queries folder.
+  **Scripts** section only if it is inside your `Invoklet Queries` folder.
 - **From a terminal:** `invoklet convert query.linq` writes `query.inv` next to the input.
   Give a second argument to choose the output path. The command **overwrites** an
   existing output file.
@@ -191,7 +192,7 @@ prices
     .Dump("Formatted prices");
 ```
 
-`invoklet convert sample-query.linq` produces (with the unreleased import profile):
+`invoklet convert sample-query.linq` produces:
 
 ````markdown
 ---
