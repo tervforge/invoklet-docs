@@ -10,6 +10,10 @@ description: What changed in each Invoklet release.
 Notable changes in each Invoklet release. Downloads are on the
 [releases page](https://github.com/tervforge/invoklet/releases).
 
+!!! note "RunPad"
+    Invoklet was called RunPad until version 0.10.1, and its scripts used the `.rpad` extension.
+    The older entries below use those names.
+
 ## [0.15.1] — 2026-12-10
 
 Invoklet moves to .NET 11, adds C# 15 support and brings new completion and refactoring tools

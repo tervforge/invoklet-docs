@@ -39,7 +39,7 @@ TextMate editor themes. Start with a folder named `ocean` containing these three
 }
 ```
 
-Preferences uses the plugin ID (the manifest `id`) to enable or disable both palettes. Appearance saves the
+Preferences uses the plugin ID (the manifest `id`) to enable or disable both palettes. The Interface page saves the
 individual palette IDs. Use unique, stable IDs for your own package and palettes. If you
 extend a palette from another package, put its palette ID in `extends` and its plugin ID
 (the manifest `id`, without a publisher prefix) in the manifest's `dependsOn` array. The two embedded palettes in this example are always
@@ -55,7 +55,7 @@ from the folder that contains `ocean`, substituting your executable path.
 & 'C:\path\to\Invoklet.exe' --plugins-dev (Resolve-Path ./ocean).Path
 ```
 
-Check **Preferences → Plugins** for diagnostics and **Preferences → Appearance** for Ocean
+Check **Preferences → Plugins** for diagnostics and **Preferences → Interface** for Ocean
 Dark and Ocean Light. Restart Invoklet after editing a file.
 
 ## Build a NuGet package

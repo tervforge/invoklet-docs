@@ -4,12 +4,9 @@ A connector plugin is a .NET library with an `invoklet-plugin.json` manifest. In
 checks the manifest, loads the entry assembly and calls `IConnectionPlugin.Register` at
 startup. GUI and CLI use the same loader.
 
-The Invoklet source checkout contains a working example under
-`tests/fixtures/plugins/SampleHttpConnector/`. Its project targets .NET 10, so it loads in
-Invoklet on .NET 10 and on .NET 11, and references `Invoklet.Plugins`, `Invoklet.Contracts` and
-`Invoklet.Format.MdRun` as projects of that checkout. A connector of your own references them as
-NuGet packages; see [Contract packages and dependencies](plugin-authoring.md#2-contract-packages-and-dependencies).
-The connectors that ship with Invoklet are full examples: they live in the
+This page is the reference for the connection API. To build a first connector step by step,
+follow [Create and publish a plugin](publish-plugin.md). The connectors published by the Invoklet
+project are full examples: they live in the
 [invoklet-plugins](https://github.com/tervforge/invoklet-plugins) repository.
 
 ## Define the driver and entry point
@@ -21,7 +18,7 @@ The connectors that ship with Invoklet are full examples: they live in the
 | `ICSharpClientSource` | Generate a C# class named `context.ClassName` with an internal parameterless constructor. Invoklet exposes the instance as `Connections.<name>`. |
 | `IConnectionSchemaDriver` | Add this capability when client generation needs a schema from the endpoint. Return the schema and any generated source files through `FetchSchemaAsync`. |
 
-The entry class in the sample registers one driver.
+The entry class registers one driver.
 
 ```csharp
 using Invoklet.Contracts.Connections;
@@ -47,7 +44,7 @@ generated source and diagnostics.
 ## Add the manifest
 
 Put `invoklet-plugin.json` next to the entry DLL and its dependencies. The manifest's
-`id` and `version` must match the descriptor. The driver ID is separate. The sample uses
+`id` and `version` must match the descriptor. The driver ID is separate. This example uses
 `example.connector.http` for the package and `sample-http` for `driver:` in a script.
 
 ```json
@@ -63,26 +60,34 @@ Put `invoklet-plugin.json` next to the entry DLL and its dependencies. The manif
 }
 ```
 
-## Build and try the sample
+## Build and try a connector
 
-From the Invoklet repository root, use PowerShell to publish the library and copy the manifest.
-Substitute the path to your Invoklet development build.
+Publish the library into a folder, copy the manifest next to it and start Invoklet with that
+folder in development mode.
 
-```powershell
-$sample = 'tests/fixtures/plugins/SampleHttpConnector'
-$output = 'build/obj/sample-http'
-dotnet publish "$sample/SampleHttpConnector.csproj" -c Release -o $output
-Copy-Item "$sample/invoklet-plugin.json" $output
-& 'C:\path\to\Invoklet.exe' --plugins-dev (Resolve-Path $output).Path
-```
+=== "macOS and Linux"
 
-**Preferences → Plugins** shows the sample and its diagnostics. In **Connections**, add a
+    ```sh
+    dotnet publish -c Release -o artifacts/plugin
+    cp invoklet-plugin.json artifacts/plugin/
+    Invoklet --plugins-dev "$PWD/artifacts/plugin"
+    ```
+
+=== "Windows (PowerShell)"
+
+    ```powershell
+    dotnet publish -c Release -o artifacts/plugin
+    Copy-Item invoklet-plugin.json artifacts/plugin
+    & 'C:\path\to\Invoklet.exe' --plugins-dev (Resolve-Path artifacts/plugin).Path
+    ```
+
+**Preferences → Plugins** shows the connector and its diagnostics. In **Connections**, add a
 **Sample HTTP** connection named `Sample`, enter an HTTP or HTTPS address and attach the
 connection to a C# script. Run `Connections.Sample.Http.BaseAddress.Dump();` to inspect the
 client's configured address.
 
-Development mode loads the specified package without inventory approval. Use it for code you
-trust and restart Invoklet after rebuilding.
+Development mode loads the folder without asking for approval. Use it only for code you trust,
+and restart Invoklet after every rebuild.
 
 ## Package a connector
 

@@ -4,7 +4,7 @@ Plugins add features to Invoklet without a new release of the app. There are thr
 
 - **connectors** add connection drivers, such as HTTP/OpenAPI, gRPC, SQLite, PostgreSQL or
   SQL Server, to [Connections](connections.md);
-- **themes** add interface palettes and editor color themes to [Appearance](themes.md);
+- **themes** add interface palettes and editor color themes to the [Interface page](themes.md) of Preferences;
 - **libraries** hold code that several connectors share. You never use a library directly: you
   install it because a connector needs it.
 
@@ -109,7 +109,7 @@ refused while the manifest of another installed plugin can't be read, because it
 are unknown; remove or repair that plugin first.
 
 A disabled connector's driver becomes unavailable to scripts after the restart. If you disable or
-remove the theme you are using, **Preferences → Appearance** keeps your choice and uses a built-in
+remove the theme you are using, **Preferences → Interface** keeps your choice and uses a built-in
 palette until the theme is installed again.
 
 ## Plugin states

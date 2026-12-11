@@ -61,14 +61,15 @@ How values are shown:
   `null`.
 - Dictionaries, enums, dates, numbers and booleans have their own formatting.
 
-Without a label, the heading is the source text of the dumped expression. For
-`total.Dump()` the heading is `total`.
+Without a label, a dump has no heading. Turn on *Head a dump with its expression* in the
+**Output settings** menu to head it with the source text instead: `total.Dump()` is then headed
+`total`.
 
 ### Overloads
 
 | Call | Effect |
 | --- | --- |
-| `x.Dump()` | Heading is the expression text. |
+| `x.Dump()` | No heading, or the expression text with *Head a dump with its expression* on. |
 | `x.Dump("label")` | Custom heading. |
 | `x.Dump(5)` | Expands nested values 5 levels deep. No heading. |
 | `x.Dump(5, 1)` | 5 levels deep; levels after the first start collapsed (click to expand). |

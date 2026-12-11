@@ -12,10 +12,10 @@ window, or that you have finished it (see [Installation and first run](install.m
 
 Choose **File → New File** or press ++ctrl+n++. Invoklet opens an empty, untitled tab (a Program
 script starts with an empty `Main` method).
-New files use the language and kind set in **Preferences → Editor → New file defaults**,
+New files use the language and kind set in **Preferences → Editor → New files**,
 which are C# and *Statements* unless you changed them.
 
-To pick the language and kind yourself, use **File → New RPad File → C#** or
+To pick the language and kind yourself, use **File → New Invoklet File → C#** or
 **Visual Basic** instead and choose a kind in the dialog.
 
 !!! tip "Shortcuts on macOS"

@@ -17,7 +17,7 @@ shortcut.
 | **Edit** | Undo, Redo, Cut, Copy, Paste, Select All, Format Document, Format Selection, Go to Line..., Resolve All Usings |
 | **View** | Toggle File Tree, Toggle Output Panel, Markdown Preview, Markdown Preview to the Side, Zoom In, Zoom Out, Reset Zoom |
 | **Run** | Run / Continue, Stop, Execute Selection, Clear Results, Stop and Run Again, Debug Mode, Step Over, Step Into, Step Out, Pause, Run to Cursor |
-| **Tools** | Dependencies..., Assembly Explorer..., Connections..., Secret Store..., Preferences... |
+| **Tools** | Dependencies..., Assembly Explorer..., Connections..., Secret Store..., Path Store..., Preferences... |
 | **Help** | User Guide, Release Notes, Report an Issue, About Invoklet |
 
 Commands that work on a script, such as Run or Zoom In, act on the active tab. On macOS the
@@ -37,7 +37,7 @@ Invoklet opens the first matching page and highlights the matches. Changes apply
 
 | Page | Settings |
 | --- | --- |
-| **Interface** | *Interface scale*, 90% to 200%, with *Reset to 100%* (see [Interface scale and shared code zoom](editor.md#interface-scale-and-shared-code-zoom)). *Appearance*: System, Dark or Light. *Interface theme* and *Editor theme* for the current appearance (defaults: *VS Code Dark* / *VS Code Light* and *Dark+* / *Light+*). |
+| **Interface** | *Interface scale*, 90% to 200%, with *Reset to 100%* (see [Interface scale and shared code zoom](editor.md#interface-scale-and-shared-code-zoom)). *Appearance*: System, Dark or Light. *Interface theme* and *Editor theme* for the current appearance (defaults: *Invoklet Midnight* / *Invoklet Warm Light* and *Dark+* / *Light+*). More themes come as [plugins](themes.md). |
 | **Interface → System** | What Invoklet does differently on this system. On Linux: *Native Wayland window* (on by default; see [Linux on Wayland](install.md#linux-on-wayland)) and, on KDE, *Remember window position and center dialogs*. |
 | **Editor** | *Restore open tabs and unsaved changes* (on by default; see [Recovering unsaved tabs](editor.md#recovering-unsaved-tabs)). Font family, font size and *Code zoom*; show line numbers, code folding, tabs, spaces, end of line, column ruler (column 80); word wrap; *Accept completion when typing punctuation*; *New files* (File → New File): language and kind. |
 | **Keyboard** | Every key binding, grouped by area, with Reset and conflict warnings; see [Keyboard shortcuts](#keyboard-shortcuts). |
@@ -45,7 +45,7 @@ Invoklet opens the first matching page and highlights the matches. Changes apply
 | **Languages → .NET → C#** | *Inlay hints*; *Code fixes and refactorings (lightbulb)*; *Excluded diagnostic IDs*. See [Diagnostics and analyzers](analyzers.md#settings). |
 | **Plugins** | Lists loaded and rejected plugins with verification status and diagnostics. Install plugins from the plugin feed or a `.nupkg` file, and enable, disable, or remove them; see [Install plugins](install-plugins.md). *Refresh* checks the inventory for changes. *Restart now* applies pending changes after the usual confirmation for unsaved work. |
 | **Logging** | What Invoklet writes about its own work to the `logs` folder and the console: *Off* (nothing, and no log file), *Fatal errors only* (crashes of Invoklet itself and a start that failed; the default), *Errors*, *Warnings*, *Information* or *Debug* (everything, including parts of your scripts). Takes effect at once. |
-| **Experimental** | *Invoklet analyzers* (`RPAD…` warnings in C# scripts), off by default. |
+| **Experimental** | *Invoklet analyzers (RPAD… warnings in C# scripts)*, off by default. The secret-output warning `INV0001` is always on and does not depend on this setting. |
 | **Languages → .NET → Visual Basic** | No settings yet. |
 
 ## Keyboard shortcuts
@@ -151,6 +151,7 @@ name in the Assembly Explorer goes to its definition.
 | NuGet sources | `NuGet.Config` in Invoklet's data folder |
 | Your connections from **Tools → Connections** | `connections.json` in Invoklet's data folder |
 | Secrets from **Tools → Secret Store** | `secrets.json` in Invoklet's data folder (`INVOKLET_SECRETS_FILE` points elsewhere) |
+| Named paths from **Tools → Path Store** | `paths.json` in Invoklet's data folder (`INVOKLET_PATHS_FILE` points elsewhere) |
 | Debugger installed by the setup window | `netcoredbg` folder in Invoklet's data folder |
 | Files written by `Util.Cache` and `Util.SaveString`/`SaveBytes` | `UserData` folder in Invoklet's data folder |
 | Logs | `logs` folder in Invoklet's data folder |

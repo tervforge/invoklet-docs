@@ -117,7 +117,7 @@ editor windows are not restored.
 ## Highlighting
 
 - **Syntax highlighting** uses TextMate grammars for both languages. Choose the color
-  theme in **Preferences → Appearance → Editor theme**; the defaults are *Dark+* and
+  theme in **Preferences → Interface → Editor theme**; the defaults are *Dark+* and
   *Light+*.
 - **Semantic highlighting** (C#) colors identifiers by what they are after Roslyn has
   analyzed the code: types, interfaces, methods, properties, fields, events and
@@ -259,8 +259,6 @@ it stands for. Where several lines share a mark, it shows the most important of 
   from 50% to 200% of the font size set in Preferences.
 
 ### Interface scale and shared code zoom
-
-Available from **Invoklet 0.6.0**.
 
 **Preferences → Interface → Interface scale** changes the size of the interface,
 including code, results, panels, dialogs, icons and click targets. The default is 100%;

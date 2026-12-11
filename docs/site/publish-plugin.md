@@ -79,9 +79,9 @@ packs the published plugin under `plugin/` in the package:
     <PayloadDirectory>$(BaseIntermediateOutputPath)plugin-payload/</PayloadDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Invoklet.Plugins" Version="1.0.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Invoklet.Contracts" Version="1.0.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Invoklet.Format.MdRun" Version="1.0.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Plugins" Version="1.3.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Contracts" Version="1.3.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Invoklet.Format.MdRun" Version="1.3.0" ExcludeAssets="runtime" />
     <None Include="invoklet-plugin.json" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="PackPluginPayload" BeforeTargets="_GetPackageFiles">
@@ -272,8 +272,11 @@ listed there for every user, open an issue or pull request in that repository.
    releases then keep getting the previous version from the feed.
 3. Pack and publish the new package. Never replace a version that was already published: users
    who installed it would keep the old contents under the same version number.
-4. Tell users how to update: remove the old version in **Preferences → Plugins**, install the new
-   one and restart; see [Update a plugin](install-plugins.md#update-a-plugin).
+4. Users who installed from a feed get an **Update** button on the Plugins page; see
+   [Update a plugin](install-plugins.md#update-a-plugin). Users who installed a package file
+   remove the old version in **Preferences → Plugins**, install the new file and restart.
 
-If your plugin depends on another plugin, list that plugin's ID in `dependsOn` and tell users to
-install it too: Invoklet does not install dependencies automatically.
+If your plugin depends on another plugin, list that plugin's ID in `dependsOn`. When users install
+from a feed, Invoklet offers the missing dependencies from the same feed. When they install a
+package file, they must install and enable the dependencies first, so name them in your release
+notes.

@@ -52,8 +52,8 @@ in one readable file that you can version, share and review.
 
 You can view and edit these files in [Obsidian with the Invoklet Markdown plugin](obsidian.md),
 or read them as Markdown on repository pages that support rendering the file type.
-For a working GitHub example, open [CompareTo.inv in the examples repository](https://github.com/tervforge/invoklet-examples/blob/main/CompareTo.inv)
-and select **Preview**. The file keeps its `.inv` extension; no separate `.md` copy is needed.
+On GitHub, a `.inv` file with the hint below shows a **Preview** button. The file keeps its
+`.inv` extension; no separate `.md` copy is needed.
 
 GitHub preview uses a Markdown file-type hint. Add this HTML comment at the end of the
 file, outside the code block:
@@ -65,7 +65,7 @@ file, outside the code block:
 For repository highlighting and Markdown diffs, add `*.inv linguist-language=Markdown diff=markdown`
 to `.gitattributes`.
 
-![A .inv file rendered as Markdown on GitHub, with metadata, a title and highlighted C# code](assets/screenshots/github-rpad-preview.png)
+![A .inv file rendered as Markdown on GitHub, with metadata, a title and highlighted C# code](assets/screenshots/github-inv-preview.png)
 
 The comment stays invisible in the rendered document. Repository rendering support varies
 by host; GitLab's Markdown syntax-highlighting setting alone does not enable a rendered

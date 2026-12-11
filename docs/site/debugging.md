@@ -152,7 +152,7 @@ Try this:
    to return.
 3. Add the watch expression `total * 2` in **Watch**, then press ++f5++ a few times and
    watch it change.
-4. Right-click the breakpoint, enter the condition `i == 3` and click **OK**. Stop with
+4. Right-click the breakpoint, enter the condition `i == 3` and click **Done**. Stop with
    ++shift+f5++ and run again: the first stop is now at `i` = 3.
 
 Without a debugger the script prints five lines, from `i = 1, square = 1, running total = 1`

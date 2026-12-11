@@ -212,7 +212,7 @@ A *Statements* query in the `.linq` format for trying **File → Import .linq Qu
 ## Visual Basic
 
 There is no Visual Basic download, but you can try one quickly: choose
-**File → New RPad File → Visual Basic**, pick the *Statements* kind, and paste:
+**File → New Invoklet File → Visual Basic**, pick the *Statements* kind, and paste:
 
 ```vb
 Dim names = {"Ada", "Grace", "Linus"}
