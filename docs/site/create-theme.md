@@ -1,3 +1,8 @@
+---
+title: Create a theme
+description: Make a light and dark palette for Invoklet, try it locally and pack it as a plugin.
+---
+
 # Create a theme
 
 A theme is a data plugin. One package can contain a light palette, a dark palette and optional

@@ -1,3 +1,8 @@
+---
+title: Install plugins
+description: Install, update, disable and remove Invoklet plugins from the plugin feed or a package file.
+---
+
 # Install plugins
 
 Plugins add features to Invoklet without a new release of the app. There are three kinds:

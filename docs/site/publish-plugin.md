@@ -1,3 +1,8 @@
+---
+title: Create and publish a plugin
+description: Build a first Invoklet connector plugin, try it, pack it and publish it.
+---
+
 # Create and publish a plugin
 
 This walkthrough builds a small connector plugin from an empty folder, tries it in Invoklet,

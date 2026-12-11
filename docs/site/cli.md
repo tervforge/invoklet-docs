@@ -82,7 +82,7 @@ invoklet --compile-only report.inv
 invoklet --args-set smoke report.inv
 ```
 
-With no arguments after the script, it gets its [declared arguments](dependencies.md#script-arguments)
+With no arguments after the script, it gets its [declared arguments](arguments.md)
 from the set the file selects, or their defaults; `--args-set NAME` picks another set.
 Arguments following the script replace them all, and a bare `--` after the script passes
 none. Use your shell's normal quoting for spaces or quotes inside one argument.
@@ -141,7 +141,7 @@ Invoklet converts `.linq` query files to `.inv` scripts.
 - **In Invoklet:** choose **File → Import .linq Query...** and pick the `.linq` file.
   Invoklet writes a `.inv` file with the same name **next to the `.linq` file** and opens
   it. If that name is taken, it adds a number (`Query 2.inv`). The file appears in the
-  file tree only if it is inside your Invoklet Queries folder.
+  **Scripts** section only if it is inside your `Invoklet Queries` folder.
 - **From a terminal:** `invoklet convert query.linq` writes `query.inv` next to the input.
   Give a second argument to choose the output path. The command **overwrites** an
   existing output file.

@@ -11,36 +11,51 @@ site_dir: site
 
 nav:
   - Overview: index.md
-  - Getting started:
+  - Get started:
       - Installation: install.md
       - Installing on macOS: install-macos.md
       - Quick start: quick-start.md
+      - Tour of the window: tour.md
       - Examples: examples.md
-  - Writing scripts:
-      - Scripts and .inv files: scripts.md
+  - Guide:
+      - Scripts and kinds: scripts.md
       - Editor: editor.md
-      - Themes: themes.md
-      - Theme keys: theme-keys.md
-      - Diagnostics and analyzers: analyzers.md
-      - Packages and references: dependencies.md
-  - Running and debugging:
+      - Errors and quick fixes: analyzers.md
+      - NuGet packages and DLLs: dependencies.md
+      - Script arguments: arguments.md
+      - Output with Dump: results.md
       - Debugging: debugging.md
-      - Results and runtime helpers: results.md
+      - Connections:
+          - Overview: connections.md
+          - HTTP and OpenAPI: connections-http.md
+          - gRPC: connections-grpc.md
+          - Databases: connections-databases.md
+      - Secrets and paths: secrets.md
       - Assembly Explorer: assembly-explorer.md
-  - Connections and credentials:
-      - Connections: connections.md
-      - Secret Store: secrets.md
-  - Extending Invoklet:
-      - Install plugins: install-plugins.md
-      - Create and publish a plugin: publish-plugin.md
-      - Plugin authoring guide: plugin-authoring.md
-      - Create a theme: create-theme.md
-      - Write a connector plugin: connector-plugins.md
-  - Command line and integrations:
+      - Notes and Markdown preview: notes.md
+      - Scripts in Obsidian: obsidian.md
       - Command line and .linq import: cli.md
-      - View your scripts in Obsidian: obsidian.md
-  - Reference: reference.md
-  - Changelog: changelog.md
+      - Themes: themes.md
+      - Plugins: install-plugins.md
+  - Reference:
+      - .inv file format: inv-format.md
+      - Menus and settings: reference.md
+      - Keyboard shortcuts: shortcuts.md
+      - Data locations: data-locations.md
+      - Theme keys: theme-keys.md
+  - Help:
+      - Troubleshooting: troubleshooting.md
+      - FAQ: faq.md
+      - System requirements: requirements.md
+      - Security and privacy: security.md
+  - Plugin authors:
+      - Create and publish a plugin: publish-plugin.md
+      - Create a theme: create-theme.md
+      - Plugin authoring guide: plugin-authoring.md
+      - Connector API: connector-plugins.md
+  - About:
+      - Changelog: changelog.md
+      - Licenses: licenses.md
   - Download: https://github.com/tervforge/invoklet/releases
 
 theme:

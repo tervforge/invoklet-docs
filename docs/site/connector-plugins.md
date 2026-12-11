@@ -1,3 +1,8 @@
+---
+title: Write a connector plugin
+description: The interfaces a connector plugin implements and how to build and try one.
+---
+
 # Write a connector plugin
 
 A connector plugin is a .NET library with an `invoklet-plugin.json` manifest. Invoklet

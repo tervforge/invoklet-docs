@@ -1,3 +1,8 @@
+---
+title: Theme keys
+description: Every color, metric and icon key an Invoklet theme can set.
+---
+
 # Interface theme keys
 
 Every key a [theme](themes.md) can set, grouped by section. The type decides which section of a

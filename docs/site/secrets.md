@@ -1,9 +1,9 @@
 ---
-title: Secret Store
-description: Save credentials, use secrets in scripts and manage script access.
+title: Secrets and paths
+description: Keep credentials in the Secret Store and machine-specific paths in the Path Store, and control which scripts may read them.
 ---
 
-# Secret Store
+# Secrets and paths
 
 Keep passwords, tokens and keys out of your scripts: save them once in **Tools → Secret Store**
 and read them by name.
@@ -11,6 +11,9 @@ and read them by name.
 ```csharp
 var token = Util.GetSecret("billing-api");
 ```
+
+For files and folders that live in a different place on each machine, use the
+[Path Store](#path-store).
 
 <figure markdown="span">
   [![The Secret Store window: three secrets by name, the selected one's value hidden](assets/screenshots/secret-store_light.png#only-light)](assets/screenshots/secret-store_light.png "Open full-size screenshot")
@@ -24,7 +27,7 @@ saves it and **Cancel** drops your changes. Names must differ, letter case aside
 **Save** says so instead of overwriting it.
 
 The secrets belong to you on this computer and live outside every script, in `secrets.json` in
-Invoklet's data folder (see [Where Invoklet stores data](reference.md#where-invoklet-stores-data)). On
+Invoklet's data folder (see [Where Invoklet stores data](data-locations.md)). On
 Windows the values are encrypted for your Windows account. If a secret is missing, Invoklet
 can prompt for its value. If no value is supplied, `Util.GetSecret` throws `KeyNotFoundException`.
 The command-line runner reads the same store. To use another file, for example on a build server, set the
@@ -41,19 +44,31 @@ require unlocking the keychain.
 
 ## Script access
 
-The first time a script asks for a secret, or saves one with `Util.SetSecret`, Invoklet asks whether it may: **Don't Allow** (the
-script gets `UnauthorizedAccessException`, and the next run asks again), **Allow Once** (until Invoklet is closed) or **Always Allow**
-(remembered for the script version being launched). Invoklet checks the same permission before a connection schema request can
-send a stored secret to the server. Allow only a script you trust: a script can send what it reads anywhere. Your own edits,
-saved in Invoklet, keep the script allowed. If another program changes the file, Invoklet asks again when you launch that version. A script allowed earlier that replaces or removes a secret already in the store asks
-**Replace** or **Remove** for that one secret. The scripts you always allowed are listed in **Tools → Secret Store** under
-**Scripts allowed to use secrets**; **Revoke** takes a script's access away at once, and it is asked again the next time. Stopping
-a script while the question is open closes it. The command-line runner doesn't ask, since you started the script yourself.
+Allow only a script you trust: a script can send what it reads anywhere. The first time a script
+reads a secret, or saves one with `Util.SetSecret`, Invoklet asks:
 
-For an unsaved script or **Execute Selection**, permission applies to the current run. In the script's **Dependencies** window,
-permission to refresh a connection with a secret applies to that refresh.
+| Answer | Effect |
+| --- | --- |
+| **Don't Allow** | The script gets `UnauthorizedAccessException`; the next run asks again. |
+| **Allow Once** | Allowed until Invoklet is closed. |
+| **Always Allow** | Remembered for this version of the script. |
 
-## Named paths
+Good to know:
+
+- Your own edits, saved in Invoklet, keep the script allowed. If another program changes the
+  file, Invoklet asks again.
+- An allowed script that replaces or removes a secret already in the store asks **Replace** or
+  **Remove** for that secret.
+- The same permission is needed before a connection's schema request sends a stored secret to
+  the server. In the **Dependencies** window it applies to that one refresh.
+- For an unsaved script or **Execute Selection**, the permission lasts for the current run.
+- Stopping the script while the question is open closes it.
+- The command-line runner doesn't ask, since you started the script yourself.
+
+To take access away, open **Tools → Secret Store**. The scripts you always allowed are listed
+under **Scripts allowed to use secrets**; **Revoke** removes a script's access at once.
+
+## Path Store
 
 Use **Tools → Path Store** to name a file or folder that can be in a different place on each machine.
 Enter a full path or start it with `~` for your home folder. You can save a path before its file or

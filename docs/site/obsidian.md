@@ -24,7 +24,7 @@ them next to the rest of your knowledge base.
 
 - **Reads like a note.** The title and the Markdown before and after the code are rendered
   as usual; the lines that open and close the run block are hidden, so only the code shows.
-- **Properties at a glance.** The [front matter](scripts.md#front-matter) (kind, language,
+- **Properties at a glance.** The [front matter](inv-format.md#front-matter) (kind, language,
   packages and so on) is shown as a read-only *Properties* table, collapsed by default.
 - **Edit notes and code.** Change the title, the description and the documentation after the
   code, or the code itself, with Obsidian's normal Markdown editing.
@@ -68,7 +68,7 @@ To **update** the plugin, unpack the archive from the new release over the
   Invoklet hides folders whose names start with a dot, including `.obsidian`, from the
   sidebar's **Scripts** section; it does not delete or change them on disk.
 - Save in one app before you switch to the other. Invoklet rewrites the front matter when it
-  saves (see [How Invoklet edits the file](scripts.md#how-invoklet-edits-the-file)).
+  saves (see [How Invoklet edits the file](inv-format.md#how-invoklet-edits-the-file)).
   When Obsidian saves a script that is open in Invoklet, a tab without unsaved changes reloads
   by itself; a tab with unsaved changes asks whether to reload or keep your changes. Invoklet
   never merges the two versions. See [External file changes](scripts.md#external-file-changes).

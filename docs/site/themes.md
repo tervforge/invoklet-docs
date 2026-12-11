@@ -1,3 +1,8 @@
+---
+title: Themes
+description: Choose interface and editor themes in Invoklet, install theme plugins and read the theme file format.
+---
+
 # Themes
 
 Open **Preferences → Interface** to choose an interface palette and an editor theme for light

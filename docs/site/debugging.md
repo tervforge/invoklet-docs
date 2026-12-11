@@ -56,13 +56,14 @@ centered on the window. It works for a line with or without a breakpoint:
 - **Condition** — an expression evaluated in the script's
   context, such as `i == 3`.
 
-The condition stays on one line. **Done** applies the edit.
-Press Enter to apply or Escape to cancel. Changes also update an active debug session.
-C# conditions are checked without executing them and must resolve to Boolean at the breakpoint.
-Errors disable Done. Scoped name and member suggestions support Down + Enter or a double-click.
-Escape cancels the edit; clicking outside the modal dialog leaves it open.
-Runtime evaluation is still performed by netcoredbg; its expression support can differ
-from the C# compiler.
+**Done** or ++enter++ applies the edit, and ++escape++ cancels it. Changes also reach a debug
+session that is running.
+
+- The condition is one line of C# that must be a `bool` at the breakpoint. Invoklet checks it
+  without running it, and **Done** stays off while it has errors.
+- Completion suggests the names in scope: pick one with ++down++ and ++enter++ or a double-click.
+- The debugger, netcoredbg, evaluates the condition at run time. Its support for expressions can
+  differ from the C# compiler's.
 
 ## When execution is paused
 
@@ -99,7 +100,7 @@ the pointer into it, and closes when the pointer leaves both the variable and th
 | Stop and Run Again | ++alt+shift+x++ | — (in the **Run** menu) |
 
 The same commands are in the **Run** menu. The keys can be changed in
-**Tools → Preferences... → Keyboard**; see [Keyboard shortcuts](reference.md#keyboard-shortcuts). On macOS, function keys may need
+**Tools → Preferences... → Keyboard**; see [Keyboard shortcuts](shortcuts.md). On macOS, function keys may need
 the ++fn++ key depending on your keyboard settings.
 
 ### Breaking on exceptions
@@ -183,4 +184,4 @@ or **Stop**, correct the failing statement and start a new session.
 often the line has no executable code; move the breakpoint to a statement. Also check
 that the breakpoint has not been disabled in its right-click dialog.
 
-**No .NET SDK found.** See [Troubleshooting](reference.md#troubleshooting).
+**No .NET SDK found.** See [Troubleshooting](troubleshooting.md).

@@ -135,14 +135,14 @@ list means no SDK was found at that location. See the general
 5. Check that the **Results** tab shows the greeting and the dumped array, with a
    successful execution status.
 6. Press ++cmd+s++ and save the script in **Documents → Invoklet Queries** so it appears
-   in Invoklet's file tree.
+   in the **Scripts** section of Invoklet's sidebar.
 
 To test debugging, set a breakpoint beside an executable line and follow the
 [debugging guide](debugging.md). If function keys control brightness or media instead,
 use the toolbar buttons or hold **Fn/Globe** while pressing the function key.
 
 Continue with [Quick start](quick-start.md) and
-[Keyboard shortcuts](reference.md#keyboard-shortcuts).
+[Keyboard shortcuts](shortcuts.md).
 
 ## Updating and uninstalling
 
@@ -161,7 +161,7 @@ Removing the app does not remove your scripts, settings or separately installed 
 
 Use **Finder → Go → Go to Folder…** to visit these locations. Back up scripts before
 deleting them. Other development tools may also use the SDK; retain it if needed.
-See [Where Invoklet stores data](reference.md#where-invoklet-stores-data) for details.
+See [Where Invoklet stores data](data-locations.md) for details.
 
 ## Troubleshooting
 

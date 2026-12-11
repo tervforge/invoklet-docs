@@ -1,3 +1,8 @@
+---
+title: Plugin authoring guide
+description: Manifest, contract packages, connection API, themes, packing and the release checklist for Invoklet plugins.
+---
+
 # Plugin authoring guide
 
 This page is the complete checklist for building an Invoklet plugin. Invoklet has three public
