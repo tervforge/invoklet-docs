@@ -12,11 +12,41 @@ Invoklet window and without the debugger. It runs C# and Visual Basic scripts an
 `kind`, `packages`, `references` (including the path macros) and `namespaces` the same way the
 Invoklet window does.
 
-!!! warning "Not in the release packages yet"
-    The runner is not included in the downloads on the releases page: build it from the source
-    code as shown below. On Linux, the `invoklet` command that the `.deb` package puts on `PATH`
-    starts the Invoklet window, not this runner.
+### Getting the runner
 
+Every release on the [releases page](https://github.com/tervforge/invoklet/releases) has the
+runner as a zip archive for each platform:
+
+| Platform | Archive |
+| --- | --- |
+| Windows x64 | `Invoklet-Cli-win-x64.zip` |
+| Linux x64 | `Invoklet-Cli-linux-x64.zip` |
+| macOS, Apple silicon | `Invoklet-Cli-osx-arm64.zip` |
+| macOS, Intel | `Invoklet-Cli-osx-x64.zip` |
+
+The runner needs the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0): it runs on
+.NET 11 and compiles each script with the SDK on `PATH`. Unpack the archive into a folder of its
+own and run the `invoklet` launcher (`invoklet.exe` on Windows) in it:
+
+```bash
+unzip Invoklet-Cli-linux-x64.zip -d ~/invoklet-cli
+~/invoklet-cli/invoklet path/to/script.inv
+```
+
+!!! note "When the launcher does not start"
+    The launcher has to find the .NET runtime. With a non-standard .NET install, for example one
+    from Homebrew or Linuxbrew, it may not. The archive is not signed either, so macOS may refuse
+    to open a launcher unpacked from a downloaded file. In both cases run the runner through
+    `dotnet`, which always works:
+
+    ```bash
+    dotnet ~/invoklet-cli/invoklet.dll path/to/script.inv
+    ```
+
+On Linux, the `invoklet` command that the `.deb` package puts on `PATH` starts the Invoklet
+window, not this runner.
+
+??? note "Building the runner from source"
     The runner is the `Invoklet.Cli` project in the
     [Invoklet source code](https://github.com/tervforge/invoklet). Build it from a clone with
     the .NET 11 SDK:
@@ -26,16 +56,29 @@ Invoklet window does.
     dotnet src/main/Invoklet.Cli/bin/Release/net11.0/invoklet.dll path/to/script.inv
     ```
 
-    Or run it straight from source:
+### Running in GitHub Actions
 
-    ```bash
-    dotnet run --project src/main/Invoklet.Cli -- path/to/script.inv
-    ```
+A workflow step can download the runner from the latest release and run a script, for example
+to check that scripts kept in a repository still compile and run:
 
-    The build also produces a native launcher, `invoklet` (`invoklet.exe` on Windows), that
-    works without the `dotnet` prefix if it can find the .NET runtime. With a
-    non-standard .NET install, for example one from Homebrew or Linuxbrew, it may not, so
-    use the `dotnet …/invoklet.dll` form, which always works.
+```yaml
+- uses: actions/setup-dotnet@v5
+  with:
+    dotnet-version: 11.0.x
+
+- name: Run report.inv
+  shell: bash
+  run: |
+    curl -fsSL -o invoklet-cli.zip \
+      https://github.com/tervforge/invoklet/releases/latest/download/Invoklet-Cli-linux-x64.zip
+    unzip -q invoklet-cli.zip -d "$RUNNER_TEMP/invoklet"
+    "$RUNNER_TEMP/invoklet/invoklet" --compile-only scripts/report.inv
+    "$RUNNER_TEMP/invoklet/invoklet" scripts/report.inv "April totals"
+```
+
+The step fails when the script does not compile or exits with a non-zero code (see
+[Exit codes](#exit-codes)). On a Windows or macOS runner, download that platform's archive.
+To keep a workflow on one release, replace `latest/download` with `download/v<version>`.
 
 ### Usage
 
