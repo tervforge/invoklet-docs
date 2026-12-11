@@ -32,7 +32,7 @@ Each loaded assembly has:
   unavailable.
 - **Resources** — its manifest resources, when it has any.
 - One node per **namespace**, containing types. A type expands into *Base Types*,
-  *Derived Types*, nested types and members. Non-public members are greyed.
+  *Derived Types*, nested types and members. Non-public members are grayed out.
 
 Selecting a type shows the whole type; selecting a member shows only that member. Press
 ++delete++, or use **Remove assembly** in the context menu, to remove an assembly row.

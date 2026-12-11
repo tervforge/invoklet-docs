@@ -72,7 +72,7 @@ To **update** the plugin, unpack the archive from the new release over the
   When Obsidian saves a script that is open in Invoklet, a tab without unsaved changes reloads
   by itself; a tab with unsaved changes asks whether to reload or keep your changes. Invoklet
   never merges the two versions. See [External file changes](scripts.md#external-file-changes).
-- A file whose structure the plugin does not recognise — no front matter, a missing or
+- A file whose structure the plugin does not recognize — no front matter, a missing or
   unclosed run block, or several run blocks — opens read-only, so the problem stays visible
   instead of being "fixed" automatically.
 - The protection applies to editing in Obsidian's editor. Other Obsidian plugins, sync tools

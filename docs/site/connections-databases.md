@@ -56,7 +56,7 @@ The form shows the string's main settings as fields above the whole text: **Host
 **Database**, **Username** and **Password** for PostgreSQL; **Server**, **Database**, **User** and
 **Password** for SQL Server. A field changes only its own setting. Write other settings, such as
 `SSL Mode=Require` or `TrustServerCertificate=true`, in the text; they are kept as they are.
-Synonyms the server accepts are recognised, such as `Server` for `Host`.
+Synonyms the server accepts are recognized, such as `Server` for `Host`.
 
 A new connection starts with the server's defaults:
 

@@ -5,9 +5,9 @@ description: Syntax and semantic highlighting, completion, signature help, navig
 
 # Editor
 
-The editor is the code area of a tab. Most of its intelligence comes from an in-process
-Roslyn workspace that follows your text as you type. That workspace exists only for C#;
-Visual Basic gets the lexical features described in [Visual Basic](#visual-basic).
+The editor is the code area of a tab. For C#, completion, live errors, navigation and
+refactoring come from the Roslyn compiler, which follows your text as you type. Visual Basic
+gets the simpler features described in [Visual Basic](#visual-basic).
 
 <figure markdown="span">
   [![A highlighted C# script with the completion list open after a dot, Take selected and its documentation beside the list](assets/screenshots/editor-highlighting_light.png#only-light)](assets/screenshots/editor-highlighting_light.png "Open full-size screenshot")
@@ -16,40 +16,41 @@ Visual Basic gets the lexical features described in [Visual Basic](#visual-basic
 
 ## Running a selection and restarting
 
-In **Statements** and **Program** mode, select a block and choose **Run → Execute Selection**
-(++ctrl+shift+e++, or ++cmd+shift+e++ on macOS). Only that block runs, as Statements, with the script's current
-arguments, packages, namespaces and references. The command does not save the source file.
-Select complete statements and include any declarations they need: variables from earlier runs
-are not retained. Empty selections do nothing. With a rectangular selection (hold ++alt++ while selecting), only
-the selected columns run.
+In a **Statements** or **Program** script, select some lines and choose
+**Run → Execute Selection** (++ctrl+shift+e++, or ++cmd+shift+e++ on macOS). Only the selection
+runs, as Statements, with the script's arguments, packages, namespaces and references. The file
+is not saved.
 
-In a Program script the selection is usually a few lines inside `Main` or another method. They
-run on their own, without the rest of the script: a selection that uses a method, field, type or
-variable declared outside it fails to compile, and the output says why. Expression scripts have no
-statements to select. Selection execution runs without the debugger.
+- Select complete statements, with any declarations they need: nothing is kept from earlier runs.
+- With a rectangular selection (hold ++alt++ while you select), only the selected columns run.
+- In a Program script, the selected lines run without the rest of the script. A selection that
+  uses a method, field, type or variable declared outside it fails to compile, and the output
+  says why.
+- The selection runs without the debugger. Expression scripts have nothing to select.
 
-**Run → Stop and Run Again** (++alt+shift+x++, or ++cmd+shift+f5++ on macOS) cancels the current execution, waits for its host to
-finish and starts the whole script again using the current debug-mode setting. Pressing it
-repeatedly while cancellation is pending queues only one restart. Stop cancels a queued restart.
-The new full run uses the usual save/conflict checks; cancelling that save prevents execution.
+**Run → Stop and Run Again** (++alt+shift+x++, or ++cmd+shift+f5++ on macOS) stops the running
+script, waits for it to end and runs the whole script again, in debug mode if that is on.
+Pressing it again while the script is stopping does not queue a second run, and **Stop** cancels
+the queued one. The new run saves first as usual; cancelling that save cancels the run.
 
-Change or disable both shortcuts in **Preferences → Keyboard**.
+You can change or remove both keys in **Preferences → Keyboard**.
 
 ## Recovering unsaved tabs
 
-**Preferences → Editor → Restore open tabs and unsaved changes** keeps your workspace locally when you exit
-Invoklet normally. It is enabled by default; restart Invoklet after changing the setting.
+With **Preferences → Editor → Restore open tabs and unsaved changes** on (the default), Invoklet
+saves your workspace on this computer when you exit normally. Restart Invoklet after changing the
+setting.
 
-On the next launch, Invoklet restores the tab order, active tab, unsaved text, caret and selection,
-and script settings such as arguments, references and packages. Original script files are not
-modified by this checkpoint. Clean files are read again from disk; a missing file can be recovered
-from its cached text. Explicitly closing a tab and choosing **Don't Save** discards that tab.
+On the next launch, Invoklet restores the tab order, the active tab, unsaved text, the caret and
+selection, and script settings such as arguments, references and packages. Your script files are
+not changed by this. Tabs without changes are read again from disk, and a file that has gone
+missing can be recovered from its saved text. A tab you close with **Don't Save** is discarded.
 
 When you close Invoklet with unsaved tabs, it asks once what to do with them:
 
-- **Save All** saves every unsaved tab, with the usual Save As for untitled ones and the usual
-  question about files changed on disk. Cancelling or a failed save keeps Invoklet open; files
-  saved before that stay saved.
+- **Save All** saves every unsaved tab. Untitled tabs ask for a name, and files changed on disk
+  ask as usual. If you cancel or a save fails, Invoklet stays open; files already saved stay
+  saved.
 - **Keep in Stash** closes without writing the files; the changes come back on the next launch.
 - **Cancel** keeps Invoklet open.
 
@@ -102,24 +103,24 @@ Completion (C#) opens automatically while you type:
 - while you type an identifier or keyword.
 
 Press ++ctrl+space++ (++ctrl+shift+space++ on macOS, where the system uses Control-Space to
-switch input sources) to open it yourself. The list is filtered by context (no member
-suggestions inside strings or comments, for example), members declared in your own
-script are shown in bold, and overloads are collapsed into one entry.
+switch input sources) to open it yourself. The list fits the context, so there are no member
+suggestions inside strings or comments, for example. Members declared in your own script are
+shown in bold, and overloads are combined into one entry.
 
-**Matching**: the list matches the start of a name, then any part of it, then the starts of
-its words: `ArgEnv` or `ae` finds `ArgumentsEnvironment`, `SBu` finds `StringBuilder`. When
-two items match equally well, `Dump` wins over other members.
+**Matching**: the list matches the start of a name first, then any part of it, then the first
+letters of its words: `ArgEnv` or `ae` finds `ArgumentsEnvironment`, and `SBu` finds
+`StringBuilder`. When two items match equally well, `Dump` comes first.
 
-**Automatic imports**: the list also offers types from namespaces that are not imported
-yet: from the script's NuGet packages and its own assemblies as soon as you type, and from
-.NET itself after three letters. Each shows its namespace, so when two libraries have a
-type of the same name you pick the one you mean. Accepting one adds its namespace to the
+**Automatic imports**: the list also offers types from namespaces that are not imported yet.
+Types from the script's NuGet packages and references appear as soon as you type, and types
+from .NET itself after three letters. Each shows its namespace, so when two libraries have a
+type with the same name, you can pick the one you mean. Accepting one adds its namespace to the
 `namespaces:` list in the front matter instead of inserting a `using` line.
 
 **Commit characters**: with **Preferences → Editor → Accept completion when typing
-punctuation** turned on (the default), typing punctuation such as `.`, `(` or `;` accepts
-the selected item and then inserts the character. Space and `=` never accept an item.
-With the option off, accept items with ++enter++, ++tab++ or a click.
+punctuation** on (the default), typing punctuation such as `.`, `(` or `;` accepts the
+selected item and then inserts the character. Space and `=` never accept an item. With the
+option off, accept an item with ++enter++, ++tab++ or a click.
 
 ### Snippets
 
@@ -136,19 +137,21 @@ continue typing.
 | `class`, `interface`, `ctor` | Type and constructor skeletons |
 | `using`, `lock` | `using (var resource = …)` and `lock (…)` blocks |
 
-After `prop` or `propg` expands, ++tab++ moves from the type to the name; ++enter++ or
-++esc++ leaves the snippet. Typing `{` does not insert `}`: instead, pressing ++enter++ in a new,
-still empty class, struct, record or interface body offers a property template, which ++tab++
-inserts; any other key leaves the code as it is.
+After `prop` or `propg` expands, ++tab++ moves from the type to the name, and ++enter++ or
+++esc++ leaves the snippet.
+
+Typing `{` does not insert `}`. Instead, pressing ++enter++ in a new, empty class, struct,
+record or interface body offers a property template: ++tab++ inserts it, and any other key
+leaves the code as it is.
 
 ## Signature help and quick info
 
 - **Signature help** (C#) opens when you type `(` or `,` in a call, or with
-  ++ctrl+shift+space++. It picks the overload that matches the arguments typed so far,
-  highlights the current parameter and shows the XML documentation summary. Inside a
-  nested call such as `Send(new Message(` it shows the inner call, and the outer one again
-  once the inner `)` is typed; a named argument such as `timeout:` highlights that parameter.
-  A long signature lists one parameter per line instead of running off the editor.
+  ++ctrl+shift+space++ (++cmd+shift+space++ on macOS). It picks the overload that matches the
+  arguments typed so far, highlights the current parameter and shows its documentation. In a
+  nested call such as `Send(new Message(` it shows the inner call, and the outer one again once
+  you type the inner `)`. A named argument such as `timeout:` highlights that parameter. A long
+  signature shows one parameter per line instead of running off the editor.
 - **Quick info** (C#): rest the mouse pointer over a symbol for a moment to see its
   signature and documentation.
 - **Inlay hints** (C#) show the inferred type next to `var` declarations and `foreach`
@@ -156,64 +159,60 @@ inserts; any other key leaves the code as it is.
 
 ## Navigation and refactoring
 
-These commands work on the symbol under the caret in C# scripts. The table shows the
-Windows and Linux defaults; see [Keyboard shortcuts](shortcuts.md)
-for the macOS equivalents and custom bindings.
+These commands work on the symbol at the caret in C# scripts. The table shows the Windows and
+Linux keys; see [Keyboard shortcuts](shortcuts.md) for macOS and for changing them.
 
 | Command | Key | What it does |
 | --- | --- | --- |
 | Go to Definition / Implementation | ++f12++ | If the symbol has implementations (for example an interface method), goes to the implementation, or shows a menu when there are several. Otherwise goes to the definition. A definition outside your script opens decompiled in the [Assembly Explorer](assembly-explorer.md). |
 | Find References | ++shift+f12++ | Shows a menu of every line in the script that uses the symbol; pick one to jump there. |
-| Rename | ++f2++ | Asks for a new name and renames every occurrence in the script as one undoable edit. |
+| Rename | ++f2++ | Opens a box over the name; the new name replaces every occurrence in the script as one undoable edit. |
 | Format Document | ++shift+alt+f++ | Reformats the whole script with Roslyn's formatter. |
 | Format Selection | ++ctrl+shift+f++ | Reformats the lines of the selection, or the line of the caret when nothing is selected; the rest of the script stays as it is. |
 | Resolve All Usings | ++ctrl+alt+u++ | Adds the namespace for every unresolved type that has exactly one match. |
 | Go to Line | ++ctrl+g++ | Asks for a line number and moves the caret there. |
 
-++f2++ in the **Scripts** section renames the selected file instead; the key acts on whichever
-panel has focus.
+In the **Scripts** section, ++f2++ renames the selected file instead: the key acts on the part
+of the window that has focus.
 
 ## Find and replace
 
 Press ++ctrl+f++ to search the script, or ++ctrl+h++ (++cmd+alt+f++ on macOS) to search
-and replace. A strip opens across the top of the editor with the search field; the
-arrow at its left shows or hides the replacement row. Text selected on one line becomes
-the search text.
+and replace. A search bar opens at the top of the editor; the arrow at its left shows or
+hides the replace row. Text selected within one line becomes the search text.
 
 <figure markdown="span">
   [![The search strip over the editor: word in the search field, the replacement row open, 10 of 10 matches, and every match highlighted in the code](assets/screenshots/editor-search_light.png#only-light)](assets/screenshots/editor-search_light.png "Open full-size screenshot")
   [![The search strip over the editor: word in the search field, the replacement row open, 10 of 10 matches, and every match highlighted in the code](assets/screenshots/editor-search.png#only-dark)](assets/screenshots/editor-search.png "Open full-size screenshot")
 </figure>
 
-- Every match is highlighted as you type, and the strip counts them, for example
-  *3 of 10*.
+- Every match is highlighted as you type, and the bar counts them, for example *3 of 10*.
 - The buttons inside the search field turn on **Match case** (*Cc*), **Match whole words**
   (*W*) and **regular expressions** (*.\**).
 - ++f3++ and ++shift+f3++, or the arrows, go to the next and previous match.
 - **Replace** (++alt+r++) replaces the current match and moves to the next one;
   **Replace All** (++alt+a++) replaces every match as one undoable edit.
-- ++escape++ closes the strip.
+- ++escape++ closes the bar.
 
-All of these keys can be changed in **Preferences → Keyboard**, and the buttons' hints show
-the keys you assigned. On a narrow window the strip keeps every button within reach.
+You can change all of these keys in **Preferences → Keyboard**, and the button tooltips show
+the keys you set. In a narrow window, every button stays within reach.
 
 ## Folding, display and zoom
 
-The marks at the edge of the scroll bar show errors, warnings, information, breakpoints and the current
-line of a debug run across the whole script. Click a mark to go to its line, or point at it to read what
-it stands for. Where several lines share a mark, it shows the most important of them.
+Marks beside the scroll bar show the errors, warnings, messages and breakpoints of the whole
+script, and the current line while debugging. Click a mark to go to its line, or point at it to
+see what it stands for. Where several lines share a mark, it shows the most important one.
 
-- **Folding**: multi-line C# blocks fold at braces; a one-line `{ … }` block does not get
-  a folding arrow. Visual Basic blocks fold at keyword pairs such as `Sub` … `End Sub`.
-  Move the pointer over the folding column in the gutter to reveal the arrows for open
-  blocks. A folded block keeps its arrow visible so you can expand it. Turn folding off
-  in **Preferences → Editor → Show code folding**.
+- **Folding**: C# blocks of several lines fold at their braces. Visual Basic blocks fold at
+  keyword pairs such as `Sub` … `End Sub`. Point at the folding column in the gutter to see the
+  arrows of open blocks; a folded block always shows its arrow. Turn folding off with
+  **Preferences → Editor → Show code folding**.
 - **Display options** in **Preferences → Editor**: line numbers, visible tabs, spaces
   and line ends, a column ruler at column 80, word wrap, font size and font family.
 - **Zoom**: hold ++ctrl++ (++cmd++ on macOS) and turn the mouse wheel, use **View → Zoom In**
-  and **Zoom Out**, or use the percentage button at the
-  right of the status strip. It offers *Zoom In*, *Zoom Out*, *Reset (100%)* and presets
-  from 50% to 200% of the font size set in Preferences.
+  and **Zoom Out**, or use the percentage button at the right of the status strip. The button
+  offers *Zoom In*, *Zoom Out*, *Reset (100%)* and presets from 50% to 200% of the font size
+  set in Preferences.
 
 ### Interface scale and shared code zoom
 
@@ -221,27 +220,27 @@ it stands for. Where several lines share a mark, it shows the most important of 
 including code, results, panels, dialogs, icons and click targets. The default is 100%;
 choose a preset from 90% to 200%. The native macOS menu bar keeps its system size.
 
-Code zoom is an extra adjustment on top of the interface scale. It is shared by existing
-and new editor tabs and separate code editor windows, and both settings are kept after
-a restart. Use the wheel, **View → Zoom In / Zoom Out**, or the percentage button in the
-status strip to change it. **Preferences → Editor → Code zoom** shows the current value.
+Code zoom works on top of the interface scale. All editor tabs and separate code windows share
+it, and both settings are kept after a restart. Change it with the mouse wheel,
+**View → Zoom In / Zoom Out** or the percentage button in the status strip.
+**Preferences → Editor → Code zoom** shows the current value.
 
-For example, font size 12 with interface scale 125% and code zoom 110% gives an effective
-code size of 16.5. Resetting interface scale leaves code zoom alone, and resetting code
-zoom leaves interface scale alone. To return to the original sizes, reset both to 100%.
+For example, font size 12 with interface scale 125% and code zoom 110% shows code at size 16.5.
+Resetting one of the two leaves the other as it is; to return to the original size, reset both
+to 100%.
 
 ## Visual Basic
 
-Visual Basic scripts compile, run and debug like C# scripts, and the editor provides
-syntax highlighting, brace matching and keyword-based folding. There is no completion,
+Visual Basic scripts compile, run and debug like C# scripts, and the editor gives them syntax
+highlighting, brace matching and keyword-based folding. There is no completion,
 signature help, quick info, live diagnostics, quick fixes, semantic highlighting, inlay
 hints, snippets, rename, navigation or formatting for Visual Basic yet. Compiler errors
 appear in the Results tab when you run the script.
 
 ## Tabs and spaces
 
-In **Preferences → Editor → Editing**, enable **Use tab characters for indentation**
-to insert tabs, or leave it cleared to insert spaces. **Indent / tab width** controls
-both the indentation size and the displayed width of a tab (1–16 columns, default 4).
-The settings apply immediately to open editors, automatic indentation and C# formatting.
-Changing them does not rewrite existing text; format the document to normalize indentation.
+In **Preferences → Editor → Editing**, turn on **Use tab characters for indentation** to
+indent with tabs, or leave it off to indent with spaces. **Indent / tab width** sets both the
+indent size and the width of a tab (1–16 columns, default 4). The settings apply at once to open
+editors, automatic indentation and C# formatting. They don't change existing text; use
+**Format Document** to re-indent it.

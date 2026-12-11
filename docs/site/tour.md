@@ -70,8 +70,8 @@ has its close button:
 
 | Mark | Meaning |
 | --- | --- |
-| Grey dot | Nothing has happened to it |
-| Coloured dot | Unsaved changes |
+| Gray dot | Nothing has happened to it |
+| Colored dot | Unsaved changes |
 | Triangle | Running or being debugged |
 | Two bars | Paused in the debugger |
 | Warning sign | Its last run failed |

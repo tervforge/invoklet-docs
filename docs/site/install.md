@@ -65,32 +65,31 @@ contains a `Read Me First.txt` with the same steps.
 
 ## Linux on Wayland
 
-In a Wayland session, Invoklet runs natively on Wayland and draws its own window frames: rounded
-corners, a shadow, a border in the theme's colors and the same title bar in every window. The
-mouse pointer follows the desktop's cursor theme, and the interface uses the desktop's font.
+In a Wayland session, Invoklet runs natively on Wayland and draws its own window frames, with
+rounded corners, a shadow, a border in the theme's colors and the same title bar in every window.
+The pointer follows the desktop's cursor theme, and the interface uses the desktop's font.
 
 If a window misbehaves, turn off **Preferences → Interface → System → Native Wayland window** and
-restart Invoklet: it then runs through XWayland with the system's frame. When Invoklet can't start at
-all, start it with `INVOKLET_WAYLAND=0` instead.
+restart Invoklet. It then runs through XWayland with the system's window frame. If Invoklet
+doesn't start at all, start it with `INVOKLET_WAYLAND=0` instead.
 
-On Wayland only the desktop places windows. On KDE, **Remember window position and center
-dialogs** in the same place adds two window rules to KDE's settings (System Settings → Window
-Rules), so KDE puts the main window back where it was and opens dialogs in the middle of the
-screen. Turning it off removes them.
+On Wayland, only the desktop decides where windows go. On KDE, the setting **Remember window
+position and center dialogs** on the same page adds two window rules to KDE's settings
+(System Settings → Window Rules). KDE then restores the main window's position and opens dialogs
+in the middle of the screen. Turning the setting off removes the rules.
 
 ## First run: .NET SDK and debugger
 
-On slower launches, a startup screen stays visible while Invoklet checks the installed tools,
-and then while it reopens the scripts from your last session (*Opening scripts…*), so the
-window appears with all its tabs.
-If startup fails, it shows the log location and a **Close** button.
+If startup takes a moment, a startup screen shows while Invoklet checks the installed tools and
+reopens the scripts from your last session (*Opening scripts…*). The main window then appears
+with all its tabs. If startup fails, the screen shows where the log is and a **Close** button.
 
 When Invoklet starts, it checks two prerequisites:
 
 - **.NET SDK** — Invoklet looks for `dotnet` on `PATH`, then in standard installation directories.
   The selected executable must report at least one SDK of version 6 or newer with `--list-sdks`.
   If you configure a specific executable, Invoklet uses that path.
-- **netcoredbg** — found when a debugger path is configured and the file exists.
+- **netcoredbg** — Invoklet uses the debugger path from Preferences, if that file exists.
 
 If both are present, the main window opens directly. If either is missing, a setup
 window opens first. For each item it shows ✅ or ❌, a **Browse…** button to pick an
@@ -105,14 +104,13 @@ existing executable, and an **Install** button:
   and extracts it into Invoklet's data folder (see
   [Where Invoklet stores data](data-locations.md)).
 
-Before anything is downloaded, a dialog names the version and the folder it goes to; **Cancel**
-installs nothing.
+Before anything is downloaded, a dialog shows the version and the destination folder; **Cancel**
+installs nothing. Both installers need internet access, and you can cancel a long install.
 
-Both installers need internet access. A long-running install can be cancelled. You can
-also click **Continue to Invoklet** without installing anything and configure the paths
-later in **Preferences → Languages → .NET** (fields *Dotnet path* and *Debugger path*).
-With *Dotnet path* empty, Invoklet uses the `dotnet` on `PATH`, then the folder .NET was
-installed to, then the usual install folders of your system, and `~/.dotnet` last.
+You can also click **Continue to Invoklet** without installing anything, and set the paths
+later in **Preferences → Languages → .NET** (*Dotnet path* and *Debugger path*). When
+*Dotnet path* is empty, Invoklet looks for `dotnet` on `PATH`, then in the folder .NET was
+installed to, then in your system's usual install folders, and finally in `~/.dotnet`.
 
 !!! note "What works without each prerequisite"
     Without a .NET SDK, Invoklet cannot compile or run scripts. Without netcoredbg,
@@ -120,8 +118,8 @@ installed to, then the usual install folders of your system, and `~/.dotnet` las
 
 ## Choosing the SDK a script runs with
 
-A script runs on the .NET version its `targetSdk` names, and the SDK drop-down in the
-toolbar above the editor shows and changes it:
+A script runs on the .NET version named by its `targetSdk`. The SDK drop-down in the toolbar
+above the editor shows that version and lets you change it:
 
 - **latest (.NET 11.0.101)** — the newest installed stable SDK; the file keeps
   `targetSdk: latest`, so the script moves to a newer SDK when you install one.
@@ -130,10 +128,10 @@ toolbar above the editor shows and changes it:
   An SDK newer than .NET 11, a preview included, is not listed until Invoklet's C# compiler
   supports it.
 - The list comes from the *Dotnet path* in **Preferences → Languages → .NET** (by default the
-  `dotnet` on `PATH`): SDKs installed beside another `dotnet` don't appear.
+  `dotnet` on `PATH`). SDKs installed with a different `dotnet` don't appear.
 
-If the version a script names isn't available, it runs on the newest SDK: the Results tab
-starts with a warning, and the status bar shows *net6.0 (not available)*. The
+If the version a script names isn't installed, the script runs on the newest SDK instead. The
+Results tab starts with a warning, and the status strip shows *net6.0 (not available)*. The
 [command-line runner](cli.md) follows the same rule. See [Front matter](inv-format.md#front-matter).
 
 ## Updating and uninstalling

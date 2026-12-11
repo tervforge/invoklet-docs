@@ -66,15 +66,15 @@ Total items: 10
 [Download `expression-kind.inv`](examples/expression-kind.inv) · Expression
 
 A single LINQ expression with no `.Dump()` call and no semicolon. Invoklet renders the
-result as a table with Number, Square and IsLarge for the even numbers 2 to 10; the
-heading is the expression's own source text.
+result as a table with Number, Square and IsLarge for the even numbers 2 to 10. With
+*Head a dump with its expression* on, the expression's source text heads the table.
 
 ## debugging-loop.inv
 
 [Download `debugging-loop.inv`](examples/debugging-loop.inv) · Statements · used in
 [Debugging](debugging.md#practice-script)
 
-A five-iteration loop that calls a local function, for practising breakpoints,
+A loop of five iterations that calls a local function, for practicing breakpoints,
 conditions, stepping and watches. Without the debugger it prints:
 
 ```text
@@ -94,8 +94,9 @@ targets the oldest .NET whose C# has its features: C# 10 is the C# of .NET 6, C#
 C# 12 of .NET 8, C# 13 of .NET 9 and C# 14 of .NET 10. C# 9 came with .NET 5, which Invoklet
 doesn't run scripts on, so its sample targets .NET 6, whose C# 10 includes C# 9.
 
-When that SDK isn't installed, the sample runs on the newest SDK you have, and the editor and
-`invoklet run` warn that the `targetSdk` isn't available. A newer C# compiles all of them.
+If that SDK isn't installed, the sample runs on the newest SDK you have, and both the editor and
+`invoklet run` warn that the `targetSdk` isn't available. A newer C# compiles all of these
+samples.
 
 ### records-and-patterns.inv
 
@@ -191,7 +192,7 @@ used in [Diagnostics and analyzers](analyzers.md#example-a-missing-namespace)
 
 **Not meant to run.** Open it to see a compiler error with a `using` quick fix. As
 downloaded, Run stops with error `CS0103`; after the quick fix is applied, it prints
-`{"Name":"Invoklet","Version":1}` and then reaches the parsing statements.
+`{"Name":"Invoklet","Version":1}` and then stops with an `OverflowException` on line 4.
 
 ## live-output.inv
 
