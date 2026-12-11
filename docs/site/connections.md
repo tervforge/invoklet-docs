@@ -87,7 +87,7 @@ The editor completes the client and its members right away, before the script ru
 </figure>
 
 The script keeps its own copy of the connection under `connections:` in its front matter (see
-[Front matter](inv-format.md#front-matter)), so it runs anywhere, also in the
+[Front matter](inv-format.md#front-matter)), so it runs anywhere, including the
 [command-line runner](cli.md). Secrets stay `${secret:name}` placeholders in the file. They are
 read from the Secret Store of whoever runs the script, when it runs, tests the connection or
 refreshes its contract.
@@ -100,7 +100,7 @@ has, in any version, are left as they are.
 For each of the script's connections, the tab shows:
 
 - its name in code;
-- whether it is the same as your saved connection;
+- whether it matches your saved connection;
 - anything that would stop the build: a missing secret, setting or package, or a connector
   plugin that is not installed.
 

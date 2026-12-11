@@ -50,10 +50,10 @@ The toolbar above the code has:
 - a **C# version** drop-down, from *C# latest* down to *C# 2.0*, which limits the
   language features the decompiler may use.
 
-The code pane is read-only. In the C# view, put the caret on a name and press ++f12++,
-or hold ++ctrl++ (++cmd++ on macOS) and click it, to go to that type or member. Holding it underlines
-names you can navigate to. If the target is in another assembly, that assembly is added
-to the tree. Navigation is available only in the C# view, not in IL.
+The code pane is read-only. In the C# view, put the caret on a name and press ++f12++, or hold
+++ctrl++ (++cmd++ on macOS) and click it, to go to that type or member. While you hold the key,
+the names you can go to are underlined. If the target is in another assembly, that assembly is
+added to the tree. Navigation works only in the C# view, not in IL.
 
 ### Tabs
 
@@ -72,9 +72,9 @@ resources are marked unavailable.
 
 ## Search
 
-Type in *Search types and members* (++ctrl+shift+f++) to search every loaded assembly.
-Results appear while the box has text. Press ++down++ to move into the results and
-++escape++ to clear the box. Selecting a result opens it.
+Type in *Search types and members* (++ctrl+shift+f++) to search every loaded assembly. Results
+appear as you type. Press ++down++ to move into the results and ++escape++ to clear the box.
+Selecting a result opens it.
 
 ## Analyze
 
@@ -93,17 +93,15 @@ selecting a result opens it.
 | Virtual or abstract member | adds **Overridden By** |
 | Interface member | adds **Implemented By** |
 
-For **Used By** on a member, the **Include virtual calls** check box also counts calls
-made through the base or interface members it overrides or implements, which may reach it
-at run time.
+For **Used By** on a member, **Include virtual calls** also counts calls through the base or
+interface members it overrides or implements, since those calls may reach it at run time.
 
 !!! note "Analysis scope"
-    Analysis reads only the assemblies currently loaded in the tree (**Uses** reads only
-    the selected member's own body). To find callers in another assembly, load it first.
-    Code the compiler generates for a member, such as lambdas, local functions and
-    `async` or iterator state machines, is counted as part of that member. Overloads and
-    generic members are matched by their full signatures, so results from one overload are
-    not attributed to another.
+    Analysis reads only the assemblies loaded in the tree; **Uses** reads only the selected
+    member's own body. To find callers in another assembly, load it first. Code the compiler
+    generates for a member, such as lambdas, local functions and `async` or iterator state
+    machines, counts as part of that member. Overloads and generic members are matched by their
+    full signatures, so results for one overload are never shown for another.
 
 ## Keyboard reference
 

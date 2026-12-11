@@ -118,7 +118,7 @@ done
 
 The three contract packages share one version. Its major version changes only when a role
 contract changes incompatibly, together with the role version in the manifest. Minor and patch
-releases only add. If your plugin uses something a minor release added, set the manifest's
+releases only add new members. If your plugin uses something a minor release added, set the manifest's
 `minAppVersion` to the first Invoklet release that has it.
 
 `Invoklet.Plugins` provides `IInvokletPlugin`, `PluginDescriptor` and the host-facing plugin
@@ -265,7 +265,8 @@ and `editor` sections:
 }
 ```
 
-Use `theme-keys.md` for the complete list of allowed colors, metrics and icon geometry. A theme
+See the [theme key reference](theme-keys.md) for the complete list of allowed colors, metrics and
+icon geometry. A theme
 may include VS Code TextMate JSON files under `plugin/`; reference them from `editor.themes`.
 Theme inheritance must be declared twice: the palette ID goes in `extends`, and the plugin ID of
 the parent (its manifest `id`, without a publisher prefix) goes in the manifest's `dependsOn`.
@@ -285,8 +286,8 @@ For a theme, the development folder itself is the package root. Start Invoklet w
 Invoklet --plugins-dev /absolute/path/to/artifacts/plugin
 ```
 
-Development plugins are loaded without inventory approval. Use this only with code you trust and
-restart after every rebuild. Verify **Preferences → Plugins** for diagnostics, then test the real
+Development plugins are loaded without approval. Use this only with code you trust and restart
+after every rebuild. Check **Preferences → Plugins** for diagnostics, then test the real
 connection form, `Test`, schema refresh and script execution.
 
 Before publishing, test at least:

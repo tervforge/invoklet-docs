@@ -22,8 +22,8 @@ For files and folders that live in a different place on each machine, use the
 
 The Secret Store window lists the names of your secrets. Select one to change its name or value;
 the value stays hidden until you tick **Show**. **Add** and **Remove** change the list, **Save**
-saves it and **Cancel** drops your changes. Names must differ, letter case aside, and
-`Util.GetSecret` finds them the same way. If another Invoklet window changed the store meanwhile,
+saves it and **Cancel** drops your changes. Names ignore letter case: two names must differ in more
+than case, and `Util.GetSecret` finds a name in any case. If another Invoklet window changed the store meanwhile,
 **Save** says so instead of overwriting it.
 
 The secrets belong to you on this computer and live outside every script, in `secrets.json` in
@@ -57,12 +57,12 @@ Good to know:
 
 - Your own edits, saved in Invoklet, keep the script allowed. If another program changes the
   file, Invoklet asks again.
-- An allowed script that replaces or removes a secret already in the store asks **Replace** or
-  **Remove** for that secret.
+- Before an allowed script replaces or removes a secret already in the store, Invoklet asks again,
+  with **Replace** or **Remove**.
 - The same permission is needed before a connection's schema request sends a stored secret to
   the server. In the **Dependencies** window it applies to that one refresh.
 - For an unsaved script or **Execute Selection**, the permission lasts for the current run.
-- Stopping the script while the question is open closes it.
+- Stopping the script while the prompt is open closes the prompt.
 - The command-line runner doesn't ask, since you started the script yourself.
 
 To take access away, open **Tools → Secret Store**. The scripts you always allowed are listed
@@ -72,7 +72,7 @@ under **Scripts allowed to use secrets**; **Revoke** removes a script's access a
 
 Use **Tools → Path Store** to name a file or folder that can be in a different place on each machine.
 Enter a full path or start it with `~` for your home folder. You can save a path before its file or
-folder exists. When it moves, update the entry in Path Store and keep using the same name in your scripts.
+folder exists. When it moves, update the entry in the Path Store and keep using the same name in your scripts.
 
 ```csharp
 var dataFolder = Util.GetPath("data");

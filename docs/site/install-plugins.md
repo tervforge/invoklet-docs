@@ -27,8 +27,8 @@ The Invoklet plugin feed lists the connectors, themes and libraries published by
 project. It is public and needs no account or sign-in.
 
 1. Open **Preferences → Plugins**. The page checks the feed by itself, with a progress bar while it
-   checks; the **Refresh** button (circular arrows) at the top checks it again. Plugins of the feed
-   that are not installed appear under **Available plugins**, after your installed plugins. Type in
+   checks; the **Refresh** button (circular arrows) at the top checks it again. Feed plugins you
+   haven't installed appear under **Available plugins**, after your installed plugins. Type in
    **Search plugins** to filter both lists by name, ID or description.
 2. Select the **Install** button (a down arrow) next to a plugin.
 3. Invoklet chooses a version and shows a confirmation dialog with the plugin's name, version,
@@ -37,9 +37,8 @@ project. It is public and needs no account or sign-in.
 4. Review and approve each required package offered by the feed (see [Dependencies](#dependencies)).
 5. Select **Restart now**.
 
-Invoklet looks at the plugin's versions, newest first, and picks the newest one that works with
-this Invoklet: the version's minimum Invoklet version is not newer than the running app, and its
-plugin contract is supported. It downloads at most ten versions to find one and runs none of their
+Invoklet picks the newest version of the plugin that works with the running app: its minimum
+Invoklet version is no newer than the app, and the app supports its plugin contract. It downloads at most ten versions to find one and runs none of their
 code. If no version fits, the page says why the newest one was skipped; update Invoklet to get it.
 
 If the feed can't be reached, the page says so, and your installed plugins are not affected.
@@ -56,9 +55,13 @@ release page:
    the package.
 4. Select **Restart now**.
 
-A package is rejected before anything is installed if it has no `plugin/invoklet-plugin.json`
-manifest, is not a theme, connector or library, uses the ID of a plugin included with Invoklet,
-has more than 2048 files or 256 MB of content, or contains links.
+A package is rejected before anything is installed if it:
+
+- has no `plugin/invoklet-plugin.json` manifest;
+- is not a theme, connector or library;
+- uses the ID of a plugin included with Invoklet;
+- has more than 2048 files or 256 MB of content;
+- contains links.
 
 ## Dependencies
 
@@ -104,7 +107,7 @@ Each row on the Plugins page has these controls; hover over a button to see its 
 
 - The on/off switch disables a plugin: it stays installed but is no longer loaded. Disabling a plugin
   also disables the plugins that depend on it. To turn a dependent plugin back on, enable its
-  dependencies first, then the plugin itself. Switching it on loads a disabled plugin again.
+  dependencies first, then the plugin itself. Switching it back on loads the plugin again.
 - **Remove** (the bin button) deletes a plugin you installed. Plugins included with Invoklet can be disabled but not
   removed.
 

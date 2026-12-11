@@ -10,9 +10,8 @@ packs it as a NuGet package and publishes it so that other people can install it
 [Plugin authoring guide](plugin-authoring.md) is the reference for every step; this page puts the
 steps in order.
 
-To make a theme instead, follow [Create a theme](create-theme.md): a theme is data only, needs no
-C# and is packed and published the same way as described below from
-[Pack the plugin](#5-pack-the-plugin) on.
+To make a theme instead, follow [Create a theme](create-theme.md). A theme is data only and needs
+no C#; from [Pack the plugin](#5-pack-the-plugin) on, the steps below are the same.
 
 You need:
 
@@ -214,8 +213,13 @@ After every change, publish again and restart Invoklet.
 
 ## 4. Test the failure cases
 
-Before you share the plugin, check at least that an empty or invalid address gives a clear
-message, an unreachable address does not hang or crash, and cancelling a test works. The
+Before you share the plugin, check at least that:
+
+- an empty or invalid address gives a clear message;
+- an unreachable address does not hang or crash Invoklet;
+- cancelling a test works.
+
+The
 [authoring checklist](plugin-authoring.md#5-build-test-and-run-locally) lists more cases.
 
 ## 5. Pack the plugin
@@ -225,8 +229,8 @@ dotnet pack -c Release -o artifacts/packages
 ```
 
 This makes `artifacts/packages/example.connector.http.1.0.0.nupkg`. Check it the way a user
-will: start Invoklet without `--plugins-dev`, select **Preferences → Plugins →** **Install a plugin package from a file**,
-choose the file, approve it and restart. The package must have the manifest and the plugin's
+will: start Invoklet without `--plugins-dev`, open **Preferences → Plugins**, select
+**Install a plugin package from a file**, choose the file, approve it and restart. The package must have the manifest and the plugin's
 files under `plugin/`, at most 2048 files and 256 MB, and no links.
 
 ## 6. Publish the plugin

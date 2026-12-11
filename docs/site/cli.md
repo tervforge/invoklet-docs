@@ -92,28 +92,28 @@ Running with no arguments prints this usage and exits with code 2. `--help` and
 
 - Script output goes to standard output. Text written to `Console.Error` and compiler
   errors go to standard error.
-- `.Dump()` output is rendered in the terminal as tables, with nested tables for nested
-  values and colors by value type. Colors are used only when the output is a terminal,
-  not when it is redirected to a file or pipe.
+- `.Dump()` output is shown in the terminal as tables, with nested tables for nested values and
+  a color for each kind of value. Colors are used only in a terminal, not when the output is
+  redirected to a file or pipe.
 - `DumpContainer` and `Util.ProgressBar` updates are printed one after another instead of
   updating in place.
-- The script runs on the SDK its `targetSdk` names, found by `dotnet --list-sdks` on `PATH`
-  (`latest`: the newest stable one). If that version isn't installed, the newest SDK runs it
-  and a warning goes to standard error.
+- The script runs on the SDK named by its `targetSdk`, found with `dotnet --list-sdks` on `PATH`
+  (`latest` means the newest stable one). If that version isn't installed, the newest SDK runs
+  the script and a warning goes to standard error.
 - Each script is built in a folder of its own that is kept between runs, so an unchanged script
-  is not compiled again. The folders are separate from the Invoklet window's. A script that is
+  is not compiled again. These folders are separate from the Invoklet window's. A script that is
   already running in another terminal is built in a temporary folder instead. Folders unused for
   14 days are removed.
-- In a terminal, what happens before the script starts goes to standard error: the connections
-  whose schemas are read and the NuGet packages being downloaded (`Restoring packages: downloading
-  …`). When standard error is redirected, these lines are left out.
-- NuGet sources come from Invoklet's own `NuGet.Config` if the Invoklet window has created
-  one; otherwise your normal NuGet settings are used.
-- [Interactive input](results.md#interactive-input) is asked in the terminal: the prompt goes to
-  standard error and the answer is read from standard input (a password without echo). When
+- In a terminal, the steps before the script starts are reported on standard error: which
+  connection schemas are read and which NuGet packages are downloaded (`Restoring packages:
+  downloading …`). When standard error is redirected, these lines are left out.
+- NuGet sources come from Invoklet's own `NuGet.Config` if the Invoklet window has created one;
+  otherwise your usual NuGet settings apply.
+- [Interactive input](results.md#interactive-input) happens in the terminal: the prompt goes to
+  standard error and the answer is read from standard input (without echo for a password). When
   standard input has ended, the script gets an empty answer.
-- `Util.GetSecret` and `Util.SetSecret` read and save the same Secret Store as the Invoklet
-  window; a missing secret is asked for in the terminal and kept there for next time.
+- `Util.GetSecret` and `Util.SetSecret` use the same Secret Store as the Invoklet window. A
+  missing secret is asked for in the terminal and saved for next time.
 
 ### Script arguments and options
 
@@ -125,16 +125,16 @@ invoklet --compile-only report.inv
 invoklet --args-set smoke report.inv
 ```
 
-With no arguments after the script, it gets its [declared arguments](arguments.md)
-from the set the file selects, or their defaults; `--args-set NAME` picks another set.
-Arguments following the script replace them all, and a bare `--` after the script passes
-none. Use your shell's normal quoting for spaces or quotes inside one argument.
+With nothing after the script, the script gets its [declared arguments](arguments.md) from the
+set the file selects, or their defaults; `--args-set NAME` picks another set. Arguments after
+the script replace them all, and a bare `--` after the script passes none. Quote spaces or quotes
+inside one argument the way your shell expects.
 
-Recognized runner options are accepted before **or after** the script path. Put `--`
-after the path to pass everything that follows literally to the script, including
-`--help`, `--kind` or `-s`. Without it, those names are interpreted by the runner.
-Unknown options after the script are passed through, except recognized unsupported
-runner options, which produce an error. Always use `--` when passing option-like values.
+The runner's options work before **or after** the script path. Put `--` after the path to pass
+everything that follows to the script as it is, including `--help`, `--kind` or `-s`; without
+it, the runner takes those names as its own options. Unknown options after the script are passed
+to the script, but known runner options that are not supported give an error. Always use `--`
+when you pass values that look like options.
 
 | Option | Meaning |
 | --- | --- |
@@ -146,11 +146,11 @@ runner options, which produce an error. Always use `--` when passing option-like
 | `--help`, `-h`, `-?` | Show usage. |
 | `--version` | Show the runner version. |
 
-Overrides affect this invocation only; the script file is not rewritten. These spellings
-support common `lprun`/`npad` command lines, not every option of those tools. `-nunuget`,
-`--no-cache`, `--rebuild` and `-b` are accepted with no effect; package restoration is
-not disabled. Options such as output format, evaluation, database connections and
-optimization are not implemented and are reported as unsupported.
+Overrides apply to this run only; the script file is not changed. The alternative spellings let
+common `lprun` and `npad` command lines work, but not every option of those tools is supported.
+`-nunuget`, `--no-cache`, `--rebuild` and `-b` are accepted and ignored: packages are still
+restored. Options such as output format, evaluation, database connections and optimization are
+reported as unsupported.
 
 ### Exit codes
 
@@ -161,7 +161,7 @@ unhandled exception. Text on standard error alone does not fail the run. Otherwi
 | Code | Meaning |
 | --- | --- |
 | `2` | Bad run arguments, file not found, an invalid `.inv` document, no .NET SDK found, a compile error, or the compiled script could not be started. |
-| `1` | The `convert` command failed; conversion retains its existing error code. |
+| `1` | The `convert` command failed. |
 | `130` | Interrupted with ++ctrl+c++. |
 
 ### Example
@@ -201,11 +201,11 @@ Invoklet converts `.linq` query files to `.inv` scripts.
 | The code after `</Query>` | The run block, under a heading with the file name |
 
 !!! note "C# namespace imports"
-    C# `.linq` imports write LINQPad's standard namespace profile into the converted
-    file's `namespaces`, together with explicit `<Namespace>` entries, without exact duplicates.
-    This includes `System.Text`, `System.Data` and `System.Xml.Linq`. These imports are editable
-    script metadata used by both compilation and the editor. Existing `.inv` files, new ordinary
-    scripts, global defaults and Visual Basic imports are unchanged.
+    When a C# query is converted, the new file's `namespaces` gets LINQPad's standard
+    namespaces, such as `System.Text`, `System.Data` and `System.Xml.Linq`, plus the query's own
+    `<Namespace>` entries, without duplicates. You can edit them like any other namespaces; both
+    the build and the editor use them. Existing `.inv` files, new scripts, the default imports and
+    Visual Basic imports don't change.
 
     Custom defaults configured only on the original LINQPad machine are not present in the
     `.linq` header and cannot be inferred; add any missing custom imports to the converted file.

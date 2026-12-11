@@ -44,11 +44,13 @@ TextMate editor themes. Start with a folder named `ocean` containing these three
 }
 ```
 
-Preferences uses the plugin ID (the manifest `id`) to enable or disable both palettes. The Interface page saves the
-individual palette IDs. Use unique, stable IDs for your own package and palettes. If you
-extend a palette from another package, put its palette ID in `extends` and its plugin ID
-(the manifest `id`, without a publisher prefix) in the manifest's `dependsOn` array. The two embedded palettes in this example are always
-available. See [Themes](themes.md) for TextMate assets and [Theme keys](theme-keys.md) for
+The plugin ID (the manifest's `id`) turns both palettes on or off on the Plugins page, and the
+Interface page saves the ID of each palette. Use unique, stable IDs for your package and its
+palettes.
+
+To extend a palette from another package, put its palette ID in `extends` and its plugin ID (the
+manifest's `id`, without a publisher prefix) in your manifest's `dependsOn` array. The two built-in
+palettes this example extends are always available. See [Themes](themes.md) for TextMate assets and [Theme keys](theme-keys.md) for
 the available colors, metrics and icons.
 
 ## Try it locally
@@ -93,5 +95,5 @@ Keep the manifest and project versions in sync. Include any extra theme assets u
 `plugin/` with the relative paths used by your palette files. For example, package
 `editor/ocean.json` at `plugin/editor/ocean.json`.
 
-Close the development session, launch Invoklet normally, and select the generated `.nupkg`
-in **Preferences → Plugins →** **Install a plugin package from a file**. Approve it and restart.
+Quit the development instance and launch Invoklet normally. In **Preferences → Plugins**, select
+**Install a plugin package from a file** and choose the generated `.nupkg`. Approve it and restart.

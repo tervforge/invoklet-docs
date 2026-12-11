@@ -105,7 +105,7 @@ For example, `editor/ocean.json` can contain this TextMate rule:
 | Field | Meaning |
 | --- | --- |
 | `id`, `name` | Required. A stable ID in the plugin ID format (lower-case segments joined by dots, such as `example.theme.ocean-dark`) and the name shown in **Preferences → Interface**. The ID must not repeat a built-in palette or a palette from another package. |
-| `base` | `dark` or `light`. The closest declared base wins. A chain without a base uses dark. |
+| `base` | `dark` or `light`. Without it, the nearest `base` in the `extends` chain applies; if no theme in the chain sets one, the theme is dark. |
 | `extends` | Optional parent theme ID. Missing parents and cycles produce diagnostics. |
 | `colors` | Color strings such as `#10222B`. |
 | `metrics` | Values from 0 to 512, with a minimum of 1 for font and control sizes. Thickness also accepts two components (horizontal, vertical) or four (left, top, right, bottom). Corner radii accept four components (top left, top right, bottom right, bottom left). |
@@ -133,13 +133,18 @@ An alias key, such as `ControlCornerRadius`, sets its canonical key. When a them
 canonical key wins. Only keys from the key reference can be set. Other resources of the
 application cannot be overridden.
 
-A theme file that is not valid JSON, lacks `id` or `name`, has an invalid `base` or `extends`,
-has an ID that is not in the plugin ID format or is already used, extends a missing parent, forms
-an inheritance cycle, or extends a palette from another package that is not listed in the
-manifest's `dependsOn` rejects the whole package, and the Plugins page shows the reason. An unknown key, a key in the wrong section or an
-invalid value is reported as a warning on the Plugins page and skipped. Numbers must be between
-0 and 512, and the `Invoklet.Type.*` and `Invoklet.Size.*` keys must be at least 1. The remaining resources
-still apply.
+The whole package is rejected, with the reason on the Plugins page, when a theme file:
+
+- is not valid JSON or lacks `id` or `name`;
+- has an invalid `base` or `extends`;
+- has an ID that is not in the plugin ID format or is already used;
+- extends a missing parent or forms an inheritance cycle;
+- extends a palette from another package that the manifest's `dependsOn` doesn't list.
+
+A smaller problem only skips the value, with a warning on the Plugins page: an unknown key, a key
+in the wrong section or an invalid value. Numbers must be between 0 and 512, and the
+`Invoklet.Type.*` and `Invoklet.Size.*` keys must be at least 1. The rest of the theme still
+applies.
 
 An editor theme you choose in **Preferences → Interface** takes precedence over `editor.default`. A
 missing or unreadable editor theme falls back to the built-in editor theme for the current mode.

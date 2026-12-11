@@ -28,7 +28,7 @@ mouse and the keyboard.
 | **Scripts** | The scripts in your `Invoklet Queries` folder | [Where your scripts live](scripts.md#where-your-scripts-live) |
 | **Samples** | The sample scripts that come with Invoklet | [Examples](examples.md) |
 
-- Drag the line between two open sections to share the height differently.
+- Drag the line between two open sections to resize them.
 - Move a connection to another group with its context menu, the keyboard or drag and drop. Groups
   are only for you: they do not change any script.
 - Drag a connection onto the editor to add it to the script, like **Add to Script**.
@@ -70,7 +70,7 @@ has its close button:
 
 | Mark | Meaning |
 | --- | --- |
-| Gray dot | Nothing has happened to it |
+| Gray dot | Saved and idle |
 | Colored dot | Unsaved changes |
 | Triangle | Running or being debugged |
 | Two bars | Paused in the debugger |
@@ -91,5 +91,5 @@ editor and results; the sidebar stays in the main window.
   changes included.
 - New scripts always open in the main window. Opening a script that already has a window of its
   own brings that window forward.
-- Closing the main window takes every tab back before asking about unsaved changes, and quits
+- Closing the main window first brings every tab back, then asks about unsaved changes and quits
   Invoklet. The next launch opens all tabs in the main window.

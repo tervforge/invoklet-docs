@@ -27,7 +27,7 @@ else, such as a client Invoklet didn't generate. The script needs the `Grpc.Net.
 ## When the server changes
 
 Invoklet keeps what it read from the server and does not ask again on its own. After the server's
-services change, do one of these:
+services change, do one of the following:
 
 - select the connection on the Dependencies window's **Connections** tab and choose **Refresh**;
 - use **Test Connection** in **Tools → Connections**;
