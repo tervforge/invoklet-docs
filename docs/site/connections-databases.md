@@ -36,6 +36,9 @@ Core code: add `using Microsoft.EntityFrameworkCore;` and `.Include(o => o.Custo
 Good to know:
 
 - **Browse…** picks the file and enters its full path; type a relative path by hand.
+- The row classes are named after the connection, not after the tables read: outside
+  `Connections`, `Customer` of the connection `Shop` is `InvokletDatabases.Shop.Database.Customer`.
+  The name stays when tables are added or changed, and changes only when the connection is renamed.
 - Views, tables without a primary key and tables whose key can be `NULL` can be read but not
   changed. Computed columns are read but never written.
 - **Read only** opens the file for reading only.
