@@ -81,6 +81,9 @@ On startup, a notice above the editor says what was restored; **Dismiss** hides 
 - **Syntax highlighting** uses TextMate grammars for both languages. Choose the color
   theme in **Preferences → Interface → Editor theme**; the defaults are *Dark+* and
   *Light+*.
+- **Code inside strings** (C#): the expressions in an interpolated string, such as
+  `{user.Name}` in `$"Hello, {user.Name}!"`, are colored like ordinary code; only the text
+  around them keeps the string color.
 - **Semantic highlighting** (C#) colors identifiers by what they are after Roslyn has
   analyzed the code: types, interfaces, methods, properties, fields, events and
   namespaces each get their own color.
