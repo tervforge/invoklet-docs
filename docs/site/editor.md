@@ -105,33 +105,40 @@ This works with ordinary, verbatim, raw, and interpolated strings. Use Undo to r
 the edit in one step. Inside an interpolation expression, Enter behaves as it does in
 the surrounding C# code.
 
-### SQL highlighting inside strings
+### Language highlighting inside strings
 
-`` //clue: `lang=sql` `` is an editor hint written as a C# comment, similar to a `// TODO:` marker.
-It tells the editor to highlight the following string as SQL. Put the hint on its own
-line immediately above a statement with one C# string literal.
+An editor clue gives a C# string the syntax colors of another language. Put the clue
+on its own line immediately above a statement with one C# string literal.
 
-The completion list offers `clue` after `//` and suggests `lang=` and `sql` as you type
-inside the hint. To open the list manually, press ++ctrl+space++ (++ctrl+shift+space++ on macOS).
+| Language | Clue |
+| --- | --- |
+| SQL | `` //clue: `lang=sql` `` |
+| XML | `` //clue: `lang=xml` `` |
+| HTML | `` //clue: `lang=html` `` |
+| JSON | `` //clue: `lang=json` `` |
 
-**SQL is the only supported embedded language.** The hint works with ordinary, verbatim,
-raw, and interpolated strings. In interpolated strings, expressions such as `{{tenantId}}`
-keep their C# highlighting.
+The completion list offers `clue` after `//` and suggests `lang=` and the supported
+language names as you type. To open the list manually, press ++ctrl+space++
+(++ctrl+shift+space++ on macOS).
+
+Clues work with ordinary, verbatim, raw, and interpolated strings. Inside an
+interpolated string, expressions such as `{{tenantId}}` keep their C# highlighting.
 
 ```csharp
 var tenantId = 42;
 
-//clue: `lang=sql`
-var sql = $$"""
-    SELECT id
-    FROM users
-    WHERE tenant_id = {{tenantId}}
+//clue: `lang=json`
+var payload = $$"""
+    {
+        "tenantId": {{tenantId}},
+        "enabled": true
+    }
     """;
 
-sql.Dump();
+payload.Dump();
 ```
 
-Results shows the query as text with `42` in place of `{{tenantId}}`.
+Results shows the JSON as text with `42` in place of `{{tenantId}}`.
 
 !!! note
     Keep the hint directly above the statement. A blank line or another comment breaks
