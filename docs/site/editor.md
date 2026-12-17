@@ -93,6 +93,42 @@ On startup, a notice above the editor says what was restored; **Dismiss** hides 
 - **Toggle Line Comment** (++ctrl+slash++, ++cmd+slash++ on macOS) comments or uncomments every
   line the selection touches, or the caret's line, with `//` in C# and `'` in Visual Basic.
 
+## Editing C# strings
+
+Press ++enter++ in the text of a C# string to insert a line break into its value.
+The editor rewrites the literal when needed and places the caret after the break.
+This works with ordinary, verbatim, raw, and interpolated strings. Use Undo to revert
+the edit in one step. Inside an interpolation expression, Enter behaves as it does in
+the surrounding C# code.
+
+### SQL highlighting inside strings
+
+Put `// lang=sql` on its own line immediately above a statement with one C# string literal.
+**SQL is the only supported embedded language.** The marker works with ordinary, verbatim,
+raw, and interpolated strings. In interpolated strings, expressions such as `{{tenantId}}`
+keep their C# highlighting.
+
+```csharp
+var tenantId = 42;
+
+// lang=sql
+var sql = $$"""
+    SELECT id
+    FROM users
+    WHERE tenant_id = {{tenantId}}
+    """;
+
+sql.Dump();
+```
+
+Results shows the query as text with `42` in place of `{{tenantId}}`. The marker affects
+highlighting in the editor.
+
+!!! note
+    Keep the marker directly above the statement. A blank line or another comment breaks
+    the link. If the statement contains multiple string literals, they keep their usual
+    C# highlighting.
+
 ## Completion
 
 Completion (C#) opens automatically while you type:
