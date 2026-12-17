@@ -93,6 +93,10 @@ On startup, a notice above the editor says what was restored; **Dismiss** hides 
 - **Toggle Line Comment** (++ctrl+slash++, ++cmd+slash++ on macOS) comments or uncomments every
   line the selection touches, or the caret's line, with `//` in C# and `'` in Visual Basic.
 
+- **TODO comments** use an accent color for the marker and its description. The editor recognizes
+  `TODO` in comments regardless of capitalization.
+  Start typing `to` after `//` to autocomplete `TODO:` in C#.
+
 ## Editing C# strings
 
 Press ++enter++ in the text of a C# string to insert a line break into its value.
@@ -103,15 +107,21 @@ the surrounding C# code.
 
 ### SQL highlighting inside strings
 
-Put `// lang=sql` on its own line immediately above a statement with one C# string literal.
-**SQL is the only supported embedded language.** The marker works with ordinary, verbatim,
+`` //clue: `lang=sql` `` is an editor hint written as a C# comment, similar to a `// TODO:` marker.
+It tells the editor to highlight the following string as SQL. Put the hint on its own
+line immediately above a statement with one C# string literal.
+
+The completion list offers `clue` after `//` and suggests `lang=` and `sql` as you type
+inside the hint. To open the list manually, press ++ctrl+space++ (++ctrl+shift+space++ on macOS).
+
+**SQL is the only supported embedded language.** The hint works with ordinary, verbatim,
 raw, and interpolated strings. In interpolated strings, expressions such as `{{tenantId}}`
 keep their C# highlighting.
 
 ```csharp
 var tenantId = 42;
 
-// lang=sql
+//clue: `lang=sql`
 var sql = $$"""
     SELECT id
     FROM users
@@ -121,11 +131,10 @@ var sql = $$"""
 sql.Dump();
 ```
 
-Results shows the query as text with `42` in place of `{{tenantId}}`. The marker affects
-highlighting in the editor.
+Results shows the query as text with `42` in place of `{{tenantId}}`.
 
 !!! note
-    Keep the marker directly above the statement. A blank line or another comment breaks
+    Keep the hint directly above the statement. A blank line or another comment breaks
     the link. If the statement contains multiple string literals, they keep their usual
     C# highlighting.
 
