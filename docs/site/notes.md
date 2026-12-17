@@ -28,8 +28,8 @@ Open the preview in one of three ways:
 The preview shows the front matter as a table of settings, then the Markdown around the
 code, with the code highlighted in the editor's colors and font. It follows what you type
 after a short pause, and the kind, SDK and dependencies as soon as they change. The preview is
-read-only. Whether it is shown, and where the dividers between the editor, the preview and the
-output are, is the same for every tab, including tabs opened later.
+read-only. Every tab, including tabs opened later, shares whether the preview is shown and where
+the dividers between the editor, the preview and the output are.
 
 Side by side, the editor and the preview scroll together: scroll either one and the other
 follows to the same line. When you leave the preview shown in place of the editor, the editor

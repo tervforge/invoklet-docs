@@ -10,10 +10,9 @@ window, or that you have finished it (see [Installation and first run](install.m
 
 ## 1. Create a script
 
-Choose **File → New File** or press ++ctrl+n++. Invoklet opens an empty, untitled tab (a Program
-script starts with an empty `Main` method).
-New files use the language and kind set in **Preferences → Editor → New files**,
-which are C# and *Statements* unless you changed them.
+Choose **File → New File** or press ++ctrl+n++. Invoklet opens an empty, untitled tab. New files
+use the language and kind set in **Preferences → Editor → New files**, which are C# and
+*Statements* unless you changed them. A Program script starts with an empty `Main` method.
 
 To pick the language and kind yourself, use **File → New Invoklet File → C#** or
 **Visual Basic** instead and choose a kind in the dialog.
@@ -37,8 +36,8 @@ languages
 ```
 
 While you type, completion lists appear after `.`. Press ++ctrl+space++
-(++ctrl+shift+space++ on macOS) to open them yourself. The editor shows only the code. The file's header and surrounding Markdown are
-managed for you; see [The .inv file format](inv-format.md).
+(++ctrl+shift+space++ on macOS) to open them yourself. The editor shows only the code: Invoklet
+manages the file's header and the Markdown around it; see [The .inv file format](inv-format.md).
 
 ## 3. Run it
 

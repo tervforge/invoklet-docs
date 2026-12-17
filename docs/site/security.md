@@ -50,7 +50,7 @@ Named paths in the Path Store are saved as plain text, and scripts read them wit
 
 ## Network requests
 
-Invoklet sends no telemetry and has no account. It goes online only for these:
+Invoklet sends no telemetry and has no account. It goes online only in these cases:
 
 | When | Where | Why |
 | --- | --- | --- |

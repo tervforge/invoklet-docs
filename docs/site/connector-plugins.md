@@ -7,7 +7,7 @@ description: The interfaces a connector plugin implements and how to build and t
 
 A connector plugin is a .NET library with an `invoklet-plugin.json` manifest. Invoklet
 checks the manifest, loads the entry assembly and calls `IConnectionPlugin.Register` at
-startup. GUI and CLI use the same loader.
+startup. The desktop app and the command-line runner use the same loader.
 
 This page is the reference for the connection API. To build a first connector step by step,
 follow [Create and publish a plugin](publish-plugin.md). The connectors published by the Invoklet
@@ -96,7 +96,7 @@ and restart Invoklet after every rebuild.
 
 ## Package a connector
 
-Preferences installs plugins from NuGet packages (`.nupkg`). The package must contain the
+The Plugins page installs plugins from NuGet packages (`.nupkg`). The package must contain the
 manifest, the entry DLL and its dependencies under `plugin/`. The simplest way is a project that
 publishes itself into `plugin/` when packed:
 [Pack and publish through NuGet](plugin-authoring.md#6-pack-and-publish-through-nuget) has a

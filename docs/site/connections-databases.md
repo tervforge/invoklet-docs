@@ -36,6 +36,9 @@ Core code: add `using Microsoft.EntityFrameworkCore;` and `.Include(o => o.Custo
 Good to know:
 
 - **Browse…** picks the file and enters its full path; type a relative path by hand.
+- The row classes are named after the connection, not after the tables read: outside
+  `Connections`, `Customer` of the connection `Shop` is `InvokletDatabases.Shop.Database.Customer`.
+  The name stays when tables are added or changed, and changes only when the connection is renamed.
 - Views, tables without a primary key and tables whose key can be `NULL` can be read but not
   changed. Computed columns are read but never written.
 - **Read only** opens the file for reading only.
@@ -56,7 +59,7 @@ The form shows the string's main settings as fields above the whole text: **Host
 **Database**, **Username** and **Password** for PostgreSQL; **Server**, **Database**, **User** and
 **Password** for SQL Server. A field changes only its own setting. Write other settings, such as
 `SSL Mode=Require` or `TrustServerCertificate=true`, in the text; they are kept as they are.
-Synonyms the server accepts are recognised, such as `Server` for `Host`.
+Synonyms the server accepts are recognized, such as `Server` for `Host`.
 
 A new connection starts with the server's defaults:
 

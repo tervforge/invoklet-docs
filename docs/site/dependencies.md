@@ -16,10 +16,12 @@ A script's dependencies live in its front matter: `packages`, `references` and
 ## Open the Dependencies window
 
 Choose **Tools → Dependencies...** or press ++f4++. The window edits the script in the active
-tab. It has six tabs, described below: **Packages**, **References**, **Namespace Imports**,
-**Arguments**, **Compilation** (C# scripts) and **Connections**. Click **Save** to apply your changes to the
-script, or **Cancel** to discard them. Saving updates the front matter, writes the file if
-it already has a name, and refreshes IntelliSense so new types are recognized.
+tab and has six tabs: **Packages**, **References**, **Namespace Imports**, **Arguments**,
+**Compilation** (C# scripts only) and **Connections**.
+
+Click **Save** to apply your changes, or **Cancel** to discard them. **Save** updates the front
+matter, writes the file if it already has a name, and refreshes completion so the editor knows
+the new types.
 
 ## NuGet packages
 
@@ -27,11 +29,10 @@ The **Packages** tab has three columns:
 
 - **Left** — the packages already in this script, followed by the packages in your local
   NuGet cache. Type in *Search local package cache* to filter them.
-- **Middle** — online search. Type in *Search online*; the search runs after a short
-  pause, or press ++enter++ to search at once. Use the arrow buttons to page through results,
-  and pick a source in the drop-down: *All sources*, one enabled source, or
-  *(configure sources...)*.
-- **Right** — *Include Prerelease*, and details of the selected package with a
+- **Middle** — online search. Type in *Search online*: the search starts after a short pause,
+  or at once when you press ++enter++. The arrow buttons page through the results. The drop-down
+  picks the source: *All sources*, one enabled source, or *(configure sources...)*.
+- **Right** — *Include Prerelease*, and the details of the selected package with a
   **Version** list.
 
 Select a package and a version, then:
@@ -40,9 +41,9 @@ Select a package and a version, then:
 - **Update** changes the version of a package the script already uses;
 - **Remove** takes it out of the script.
 
-The rows in the lists also have small buttons for the common cases: **+** adds the
-package, the circular arrows update it and the bin removes it; each one names its action in
-its tooltip. A mark next to a package shows that it is already in this script.
+Each row also has small buttons for these actions: **+** adds the package, the circular arrows
+update it and the bin removes it; hover over a button to see its name. A mark next to a package
+shows that the script already uses it.
 
 In the file, packages are stored as `PackageId: version` pairs:
 
@@ -51,25 +52,24 @@ packages:
   Humanizer.Core: 2.14.1
 ```
 
-When you run the script, Invoklet restores the packages itself (no `dotnet restore`
-command is involved) and caches the result, so later runs with the same packages and code
-skip the restore and compile steps. Restoring a package that is not in your local cache
-needs access to its package source.
+When you run the script, Invoklet restores the packages itself, without `dotnet restore`, and
+caches the result. Later runs with the same packages and code skip the restore and compile
+steps. A package that is not in your local cache needs its package source to be reachable.
 
 ### Package sources
 
-Choose *(configure sources...)* in the source drop-down to open **NuGet Package
-Sources**. There you can add, remove and reorder sources (**Move to Top**, **Move Up**,
-**Move Down**), enable or disable each one, and set:
+Choose *(configure sources...)* in the source drop-down to open **NuGet Package Sources**.
+There you can add and remove sources, reorder them (**Move to Top**, **Move Up**,
+**Move Down**), turn each one on or off, and set:
 
 - **Name** and **Source** — a feed URL such as `https://example.com/nuget/v3/index.json`,
   or a local folder (use the **...** button);
 - **Authentication** — *None*, or *Basic* with a username and a password or personal
   access token.
 
-These sources are used both for search and for restoring every script. Invoklet keeps them
-in its own `NuGet.Config` in its data folder, created the first time from your effective
-NuGet settings. Your global NuGet settings are not changed. See
+Invoklet uses these sources to search and to restore every script. It keeps them in its own
+`NuGet.Config` in its data folder, which it creates the first time from your current NuGet
+settings. Your global NuGet settings are not changed. See
 [Where Invoklet stores data](data-locations.md).
 
 ## Assembly references
@@ -85,25 +85,25 @@ references:
 ```
 
 - Only paths ending in `.dll` are used as assembly references.
-- Other `.dll` files in the same folder that the referenced assembly depends on are
-  picked up automatically.
-- Relative paths such as `lib/Helpers.dll` are resolved next to the `.inv` file,
-  consistently in Invoklet, the CLI and IntelliSense. An unsaved tab has no containing
-  folder yet: save it first or use an absolute path.
-- A missing DLL produces a warning and is not loaded; compilation also fails if the
-  script needs types from that assembly.
-- Paths are written with `/`. Existing Windows drive paths (`C:\Tools\Helpers.dll`)
-  and UNC paths (`\\server\share\Helpers.dll`) are still recognized. On macOS/Linux,
-  an unavailable Windows path produces an error; Invoklet does not guess a mount point.
-  Ambiguous drive-relative paths such as `C:lib/Helpers.dll` are rejected.
-- On macOS/Linux a backslash in a relative or Unix path can be a literal filename
-  character, so it is preserved. Use `/` for directory separators.
-- **Save As** into another folder rebases relative references to keep pointing at the
-  same DLLs. Moving a script through the Queries tree does not currently rewrite them;
-  check its references after moving it. No referenced files are copied.
+- Other `.dll` files in the same folder that the referenced assembly depends on are found
+  automatically.
+- A relative path such as `lib/Helpers.dll` is relative to the `.inv` file, in the editor, the
+  runner and the command line alike. An unsaved tab has no folder yet: save it first or use an
+  absolute path.
+- A missing DLL gives a warning and is not loaded. Compilation fails if the script needs types
+  from it.
+- Paths are written with `/`. Windows drive paths (`C:\Tools\Helpers.dll`) and UNC paths
+  (`\\server\share\Helpers.dll`) are recognized too. On macOS and Linux, a Windows path gives an
+  error; Invoklet does not guess where the drive is mounted. Drive-relative paths such as
+  `C:lib/Helpers.dll` are rejected as ambiguous.
+- On macOS and Linux, a backslash in a relative or Unix path can be part of a file name, so it is
+  kept as it is. Use `/` between folders.
+- **Save As** into another folder adjusts relative references so they still point to the same
+  DLLs. Moving a script in the **Scripts** section does not adjust them, so check its references
+  after a move. Referenced files are never copied.
 
-Macros remain unchanged in the saved header and are expanded only when resolving
-references, in Invoklet, the command-line runner and IntelliSense:
+The saved header keeps macros as they are. Invoklet expands them only when it looks for the
+references, in the editor, the runner and the command line:
 
 | Macro | Expands to |
 | --- | --- |
@@ -113,9 +113,8 @@ references, in Invoklet, the command-line runner and IntelliSense:
 
 ### Project references are not supported
 
-Invoklet compiles scripts in-process with Roslyn and does not use MSBuild, so a script
-cannot reference a `.csproj` or `.vbproj`. If `references` contains one, the run stops
-with:
+Invoklet compiles scripts itself with Roslyn, without MSBuild, so a script cannot reference a
+`.csproj` or `.vbproj`. If `references` contains one, the run stops with:
 
 ```text
 Project references are no longer supported: MyLibrary.csproj. Reference the project's built .dll instead.
@@ -125,16 +124,16 @@ Build the project with your usual tools and reference the resulting `.dll` inste
 
 ## Namespace imports
 
-The **Namespace Imports** tab is a text box with one namespace per line, for example
-`System.Text.Json`. These namespaces are imported for the whole script: as global
-`using` directives in C#, or project-level `Imports` in Visual Basic. They are stored in
-`namespaces` in the front matter.
+The **Namespace Imports** tab is a text box with one namespace per line, such as
+`System.Text.Json`. These namespaces are imported for the whole script, as global `using`
+directives in C# or project-level `Imports` in Visual Basic. They are saved in `namespaces` in
+the front matter.
 
-You rarely need to type them yourself: accepting a completion item for a type from
-another namespace, a `using …;` [quick fix](analyzers.md#quick-fixes-and-the-lightbulb)
-and **Resolve All Usings** (++ctrl+alt+u++) all add namespaces here. The default
-namespaces listed in [Namespaces imported by default](inv-format.md#namespaces-imported-by-default)
-are always imported and do not need to be added.
+You rarely type them yourself. Accepting a completion item from another namespace, a
+`using …;` [quick fix](analyzers.md#quick-fixes-and-the-lightbulb) and **Resolve All Usings**
+(++ctrl+alt+u++) all add namespaces here. The
+[default namespaces](inv-format.md#namespaces-imported-by-default) are always imported and don't
+need to be added.
 
 ## Script arguments
 
@@ -145,12 +144,13 @@ The **Arguments** tab declares the values a script takes and names sets of them.
 
 The **Compilation** tab, shown for C# scripts only, has **Allow unsafe code**. It compiles the
 script with C#'s `/unsafe` option, which pointers, `fixed` buffers and `sizeof` of your own
-structs need, and is stored as `allowUnsafe: true` in the front matter. It is off unless a script
-turns it on, also for imported LINQPad queries. It is a compiler setting, not a sandbox: a script
-always runs with your full permissions, with or without it.
+structs need, and is saved as `allowUnsafe: true` in the front matter. It is off unless the script
+turns it on, also for imported LINQPad queries.
+
+It is a compiler setting, not a sandbox: a script always runs with your full permissions.
 
 ## Connections
 
-The **Connections** tab adds your saved connections (Tools → Connections) to the script, so its
-code gets a client for each, and keeps a script's connection in your own list. See
+The **Connections** tab adds your saved connections (**Tools → Connections**) to the script, so
+its code gets a client for each. It can also copy a script's connection into your own list. See
 [Connections in a script](connections.md#connections-in-a-script).

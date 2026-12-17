@@ -14,6 +14,44 @@ Notable changes in each Invoklet release. Downloads are on the
     Invoklet was called RunPad until version 0.10.1, and its scripts used the `.rpad` extension.
     The older entries below use those names.
 
+## [0.15.3] — 2026-12-15
+
+### Fixed
+
+- In the Scripts, Samples and Connections trees, one click anywhere on a folder's row, its arrow included, opens or
+  folds it, as in VS Code; a click on a sample's arrow no longer cancels itself, and the pointer stays an arrow over
+  the trees.
+- C# IntelliSense keeps diagnostics when another editor request updates the document during background analysis.
+
+## [0.15.2] — 2026-12-15
+
+### Added
+
+- The `invoklet` command-line runner is on the releases page: `Invoklet-Cli-<platform>.zip` for Windows, Linux and
+  macOS. The runner requires the .NET 11 SDK.
+- After `break` or `continue`, completion offers the labels of the loops around the caret (C# 15).
+
+### Changed
+
+- The Samples panel groups the samples by language, C# and Visual Basic, and the sample scripts now live in the
+  `samples` folder of the repository.
+
+### Fixed
+
+- C# expressions inside interpolated strings use the same syntax colors as ordinary code.
+- C# code blocks in the Markdown preview and in Results color the C# 15 `union` and `closed` keywords like the editor.
+- Static member completion (such as `Util.`) works before a variable declaration on the next line.
+- Typing `.` after a lambda parameter that is the whole lambda body, as in `ToDictionary(x => x)`, keeps `x`
+  instead of replacing it with another name from the completion list.
+- Typing `<` after a generic type, as in `new List<`, offers the types to pass again, next to the list of its
+  type parameters.
+- Tab reaches the headers of the open tabs again after the tab it last stopped on was closed: it used to stay
+  on the edge of the side panel.
+- The `.deb` package starts Invoklet from the applications menu, lists the system libraries it needs so
+  `apt` installs them, and installs its files readable for every user.
+- In Results, the title bars of tables nested in a table are all the same blue again: in every second row
+  they used to take the row's background.
+
 ## [0.15.1] — 2026-12-10
 
 Invoklet moves to .NET 11, adds C# 15 support and brings new completion and refactoring tools
@@ -1501,3 +1539,5 @@ better choice. RunPad began as DotPad two days after the last commit to the fork
 [0.15.1]: https://github.com/tervforge/invoklet/releases/tag/v0.15.1
 [0.14.3]: https://github.com/tervforge/invoklet/releases/tag/v0.14.3
 [0.14.2]: https://github.com/tervforge/invoklet/releases/tag/v0.14.2
+[0.15.2]: https://github.com/tervforge/invoklet/releases/tag/v0.15.2
+[0.15.3]: https://github.com/tervforge/invoklet/releases/tag/v0.15.3

@@ -50,8 +50,8 @@ description: Short answers about Invoklet, LINQPad, the .NET SDK, files, updates
     plugins and check for a new release. See [Network requests](security.md#network-requests).
 
 ??? question "Can I run scripts from the command line or in CI?"
-    Yes, with the `invoklet` command-line runner. It is not in the release downloads yet, so build
-    it from the source code. See [Command line](cli.md).
+    Yes, with the `invoklet` command-line runner. Every release has it as a zip archive for each
+    platform, and it runs in GitHub Actions too. See [Command line](cli.md).
 
 ??? question "Does Visual Basic work?"
     Visual Basic scripts compile, run and debug. Completion, live errors and refactorings are C#

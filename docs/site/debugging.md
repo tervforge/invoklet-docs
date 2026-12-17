@@ -22,22 +22,21 @@ existing `netcoredbg` executable. See [Installation](install.md#first-run-net-sd
 2. Set at least one breakpoint (see below).
 3. Press ++f5++ or click **Run**.
 
-With debug mode on, Run starts the script under the debugger. With it off, Run starts the
-script normally and breakpoints are ignored. The debug-only toolbar buttons (Step Over,
-Step Into, Step Out, Pause and Run to Cursor) appear only while a session is running.
+With debug mode on, **Run** starts the script under the debugger. With it off, **Run** starts
+the script normally and ignores breakpoints. The debugging buttons (Step Over, Step Into, Step
+Out, Pause and Run to Cursor) appear in the toolbar only while a debug session is running.
 
 ## Breakpoints
 
-Click the breakpoint column in the gutter beside the line numbers to add a breakpoint
-on that line. Click the breakpoint again to remove it. Breakpoints can be added and
-removed during a session; the
-debugger receives the change the next time execution stops.
+Click the gutter beside a line number to add a breakpoint on that line, and click the
+breakpoint again to remove it. You can add and remove breakpoints during a session; the debugger
+gets the change the next time execution stops.
 
 The gutter icon shows each breakpoint's state:
 
 | Icon | Meaning |
 | --- | --- |
-| Filled circle | Set. Before the session starts, or until the debugger answers, it has not been checked yet. |
+| Filled circle | Set, but not checked by the debugger yet: before the session starts, or until the debugger responds. |
 | Filled circle in the "verified" color | The debugger bound the breakpoint to code. |
 | Hollow ring | The debugger rejected it, or the breakpoint is disabled. Hover over it to read the debugger's reason, for example that there is no code on that line. |
 | Small diamond badge | The breakpoint has a condition or hit count. |
@@ -48,13 +47,12 @@ statement.
 
 ### Conditions and disabling
 
-Right-click the gutter on a line (or Control-click on macOS) to open the breakpoint condition dialog
-centered on the window. It works for a line with or without a breakpoint:
+Right-click the gutter on a line (or Control-click on macOS) to open the breakpoint dialog. It
+works on lines with or without a breakpoint:
 
-- **Enabled** — clear it to keep the breakpoint in the gutter without stopping there.
-  Disabled breakpoints are not sent to the debugger.
-- **Condition** — an expression evaluated in the script's
-  context, such as `i == 3`.
+- **Enabled** — clear it to keep the breakpoint in the gutter without stopping there. Disabled
+  breakpoints are not sent to the debugger.
+- **Condition** — an expression in the script's context, such as `i == 3`.
 
 **Done** or ++enter++ applies the edit, and ++escape++ cancels it. Changes also reach a debug
 session that is running.
@@ -77,14 +75,14 @@ The line about to run is highlighted and marked with an arrow in the gutter. The
 | **Call Stack** | The method, file and line of each frame. |
 | **Threads** | ID and name of every thread in the script's process. |
 
-Threads and Call Stack are permanent tables on the left, separated by a draggable divider.
-Locals and Watch share the right-hand pane.
+Threads and Call Stack are on the left, with a divider you can drag between them. Locals and
+Watch share the pane on the right.
 
 While execution is paused, rest the pointer on a variable in the editor to see its value. Over
-`c` in `c.Dump()` the tip shows `c`; over `Name` in `order.Customer.Name` it shows the whole
-`order.Customer.Name`. The tip is a tree like **Locals**: each member shows its name, type and
-value, and the arrow beside a member opens it under its parent. The tip stays open while you move
-the pointer into it, and closes when the pointer leaves both the variable and the tip.
+`c` in `c.Dump()` the tooltip shows `c`; over `Name` in `order.Customer.Name` it shows the whole
+`order.Customer.Name`. The tooltip is a tree like **Locals**: each member shows its name, type
+and value, and its arrow expands it. The tooltip stays open while you move the pointer into it,
+and closes when the pointer leaves both the variable and the tooltip.
 
 ### Stepping
 
@@ -99,9 +97,9 @@ the pointer into it, and closes when the pointer leaves both the variable and th
 | Stop | ++shift+f5++ | Stop |
 | Stop and Run Again | ++alt+shift+x++ | — (in the **Run** menu) |
 
-The same commands are in the **Run** menu. The keys can be changed in
-**Tools → Preferences... → Keyboard**; see [Keyboard shortcuts](shortcuts.md). On macOS, function keys may need
-the ++fn++ key depending on your keyboard settings.
+The same commands are in the **Run** menu. You can change the keys in
+**Tools → Preferences... → Keyboard**; see [Keyboard shortcuts](shortcuts.md). On macOS, function
+keys may need the ++fn++ key, depending on your keyboard settings.
 
 ### Breaking on exceptions
 
@@ -113,15 +111,14 @@ Open the **Output settings** gear at the right of the Results/Debugger/IL header
 
 The settings apply to the next debug session.
 
-When the debugger stops on an exception, the top of the **Debugger** panel shows its
-type and message. Additional details, such as a stack trace and inner exception, appear
-when the debugger supplies them; limited debugger support may leave only a short message.
+When the debugger stops on an exception, the top of the **Debugger** tab shows its type and
+message. A stack trace and inner exception appear when the debugger provides them; sometimes
+there is only a short message.
 
-An unhandled exception can prevent execution from reaching later breakpoints. For
-example, `int.Parse("not-a-number")` throws before the next statement runs. Read the
-exception notice first: **Continue** lets an unhandled exception end the script, while
-**Stop** ends the debug session. A step rejected by the debugger leaves execution paused
-and shows a notice; it does not mean the step succeeded.
+An unhandled exception can stop execution before it reaches later breakpoints. For example,
+`int.Parse("not-a-number")` throws before the next statement runs. Read the exception notice
+first: **Continue** lets the unhandled exception end the script, and **Stop** ends the debug
+session. If the debugger refuses a step, execution stays paused and a notice says so.
 
 ## Practice script
 
@@ -168,20 +165,20 @@ with the value 55.
 ## Troubleshooting
 
 **Debugging does nothing or fails to start.** Check **Preferences → Languages → .NET →
-Debugger path**. It must point to the `netcoredbg` executable itself
-(`netcoredbg.exe` on Windows), and the file must exist. Restarting Invoklet without a valid
-path shows the setup window again, where **Install** downloads a matching build.
+Debugger path**. It must point to the `netcoredbg` executable itself (`netcoredbg.exe` on
+Windows), and the file must exist. Without a valid path, the setup window appears again at the
+next start, and its **Install** button downloads a matching build.
 
 **The script runs, but breakpoints are ignored.** Make sure the bug button is
 highlighted before you press Run. Without debug mode, breakpoints are not used.
 
-**Later breakpoints are skipped, or stepping does not move.** Check the exception and
-notice above the Debugger panels. A statement before the breakpoint may have thrown an
-unhandled exception. If the debugger rejects stepping from that stop, use **Continue**
-or **Stop**, correct the failing statement and start a new session.
+**Later breakpoints are skipped, or stepping does not move.** Check the exception and notice
+above the Debugger panels: a statement before the breakpoint may have thrown an unhandled
+exception. If the debugger refuses to step from there, use **Continue** or **Stop**, fix the
+failing statement and start a new session.
 
-**A breakpoint shows a hollow ring.** Hover over it to read the debugger's reason. Most
-often the line has no executable code; move the breakpoint to a statement. Also check
-that the breakpoint has not been disabled in its right-click dialog.
+**A breakpoint shows a hollow ring.** Hover over it to read the debugger's reason. Most often
+the line has no code; move the breakpoint to a statement. Also check that the breakpoint is not
+disabled in its right-click dialog.
 
 **No .NET SDK found.** See [Troubleshooting](troubleshooting.md).

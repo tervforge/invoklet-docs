@@ -6,7 +6,8 @@ description: Invoklet's licenses, what they mean for your scripts and plugins, a
 # Licenses
 
 Invoklet is free and open source. This page sums up the licenses; the license texts themselves
-are in the [source repository](https://github.com/tervforge/invoklet) and decide in case of doubt.
+are in the [source repository](https://github.com/tervforge/invoklet) and take precedence over
+this summary.
 
 | Part | License |
 | --- | --- |
